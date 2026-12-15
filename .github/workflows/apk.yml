@@ -8,8 +8,13 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
 jobs:
   build:
+    timeout-minutes: 45
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -94,6 +99,7 @@ jobs:
           retention-days: 30
 
   test:
+    timeout-minutes: 45
     needs: build
     runs-on: ubuntu-24.04
     strategy:
@@ -161,6 +167,7 @@ jobs:
 
   # Android 17: su imagen de emulador aún no arranca en GitHub; no frena la publicación.
   test17:
+    timeout-minutes: 45
     needs: build
     runs-on: ubuntu-24.04
     # Android 17 depende de que exista su imagen de emulador; no bloquea la publicación.
@@ -229,6 +236,7 @@ jobs:
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-api${{ matrix.api }}
 
   release:
+    timeout-minutes: 45
     needs: [build, test]
     runs-on: ubuntu-24.04
     steps:

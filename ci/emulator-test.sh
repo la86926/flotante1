@@ -8,7 +8,7 @@ APP="$1"; FAKE="$2"; OUT="${3:-shots}"
 mkdir -p "$OUT"
 # Guarda toda la salida de la prueba y, pase lo que pase, el registro al terminar.
 exec > >(tee -a "$OUT/salida.txt") 2>&1
-trap 'adb logcat -d -v brief -s VYT:I FAKEYT:I > "$OUT/logcat.txt" 2>/dev/null; adb logcat -d -v brief AndroidRuntime:E "*:S" > "$OUT/crash.txt" 2>/dev/null' EXIT
+trap 'kill $SRV 2>/dev/null; adb logcat -d -v brief -s VYT:I FAKEYT:I > "$OUT/logcat.txt" 2>/dev/null; adb logcat -d -v brief AndroidRuntime:E "*:S" > "$OUT/crash.txt" 2>/dev/null' EXIT
 echo "inicio $(date -u)"
 YT=com.google.android.youtube
 PASS=0
@@ -138,7 +138,8 @@ clear_logs
 adb shell cmd notification allow_listener com.luis.velyt/com.luis.velyt.MediaListener || true
 adb shell pm grant com.luis.velyt android.permission.POST_NOTIFICATIONS 2>/dev/null || true
 # Servidor local que imita las páginas de YouTube (búsqueda y video con secciones)
-( cd "$(dirname "$0")/yt" && python3 -m http.server 8765 >/dev/null 2>&1 & )
+python3 -m http.server 8765 --directory "$(dirname "$0")/yt" >/dev/null 2>&1 </dev/null &
+SRV=$!
 sleep 1
 adb shell settings put secure enabled_accessibility_services com.luis.velyt/com.luis.velyt.SpeedService
 adb shell settings put secure accessibility_enabled 1
