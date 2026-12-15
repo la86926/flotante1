@@ -51,6 +51,10 @@ public class PlayerActivity extends Activity {
 
         session = new MediaSession(this, "fakeyt");
         session.setCallback(new MediaSession.Callback() {
+            @Override public void onSkipToNext() {
+                Log.i(T, "FAKEYT skip_next");
+            }
+
             @Override public void onSeekTo(long p) {
                 publish();
                 pos = p;
@@ -211,7 +215,7 @@ public class PlayerActivity extends Activity {
         session.setPlaybackState(new PlaybackState.Builder()
                 .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, pos, 1f, now)
                 .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
-                        | PlaybackState.ACTION_SEEK_TO)
+                        | PlaybackState.ACTION_SEEK_TO | PlaybackState.ACTION_SKIP_TO_NEXT)
                 .build());
     }
 

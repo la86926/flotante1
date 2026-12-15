@@ -59,6 +59,7 @@ class Overlay {
     private LinearLayout row1, row3, chList;
     private ScrollViewLite chScroll;
     private TextView timeText, sectionText, listBtn, skipM5, skipP10;
+    private ImageView startBtn, nextBtn;
     private final List<TextView> chRows = new ArrayList<>();
     boolean listOpen;
     private int chCurrent = -2;
@@ -177,6 +178,8 @@ class Overlay {
         row2.setOrientation(LinearLayout.HORIZONTAL);
         row2.setGravity(Gravity.CENTER_VERTICAL);
         int[] jumps = {-60, -30, -20, -15, -10, -5, 5, 10, 15, 20, 30, 60};
+        startBtn = iconChip(R.drawable.ic_restart, "Volver al inicio del video", () -> s.seekTo(0));
+        row2.addView(startBtn, new LinearLayout.LayoutParams(0, dp(34 * k), 1.15f));
         for (int j : jumps) {
             if (j == 5) {
                 View mid = new View(s);
@@ -199,6 +202,8 @@ class Overlay {
             if (j == -5) skipM5 = b;
             if (j == 10) skipP10 = b;
         }
+        nextBtn = iconChip(R.drawable.ic_next, "Siguiente video", s::nextVideo);
+        row2.addView(nextBtn, new LinearLayout.LayoutParams(0, dp(34 * k), 1.15f));
         row2.setOnTouchListener(new Drag(null));
         LinearLayout.LayoutParams r2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         r2.topMargin = dp(2);
@@ -392,6 +397,15 @@ class Overlay {
         listBtn.setText(listOpen ? "⌃" : "☰");
         chScroll.setVisibility(has && listOpen ? View.VISIBLE : View.GONE);
         if (shown) current.post(this::reclamp);
+    }
+
+    private ImageView iconChip(int res, String desc, Runnable tap) {
+        ImageView b = new ImageView(s);
+        b.setImageResource(res);
+        b.setScaleType(ImageView.ScaleType.CENTER);
+        b.setContentDescription(desc);
+        b.setOnTouchListener(new Drag(tap));
+        return b;
     }
 
     /** Texto tenue en lugar de la sección cuando no hay secciones. */
@@ -807,6 +821,7 @@ class Overlay {
                     + " plus=" + center(plus) + " min=" + center(minimize) + " close=" + center(close)
                     + " shot=" + center(shotBtn) + " shott=" + center(shotTimeBtn) + " cover=" + center(coverBtn)
                     + " m5=" + center(skipM5) + " p10=" + center(skipP10)
+                    + " start=" + center(startBtn) + " next=" + center(nextBtn)
                     + (listBtn.getVisibility() == View.VISIBLE ? " list=" + center(listBtn) : "")
                     + " lista=" + (listOpen && chScroll.getVisibility() == View.VISIBLE ? "open" : "closed")
                     + (chRows.size() > 2 && chScroll.getVisibility() == View.VISIBLE ? " ch2=" + center(chRows.get(2)) : "")

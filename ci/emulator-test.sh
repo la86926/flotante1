@@ -78,6 +78,8 @@ read_pos() {
   read -r M5X M5Y <<<"$(xy m5 "$P")"
   read -r P10X P10Y <<<"$(xy p10 "$P")"
   read -r QX QY <<<"$(xy list "$P")"
+  read -r SX SY <<<"$(xy start "$P")"
+  read -r XX XY <<<"$(xy next "$P")"
 }
 # El menú de YouTube debe abrirse y cerrarse SIEMPRE con la cubierta puesta (que no se vea).
 cover_ok() {
@@ -377,6 +379,17 @@ clear_logs
 tap "$QX" "$QY"
 wait_for "VYT_LIST closed" 5 || fail "el botón no cerró la lista"
 ok "la lista se conserva al minimizar y se oculta solo con su botón"
+
+echo "== 9f. Volver al inicio y siguiente video"
+clear_logs
+read_pos
+tap "$SX" "$SY"
+wait_for "FAKEYT seek_to=0" 5 || fail "⏮ no volvió al inicio ($(last 'FAKEYT seek_to'))"
+clear_logs
+tap "$XX" "$XY"
+wait_for "FAKEYT skip_next" 5 || fail "⏭ no pasó al siguiente video ($(last 'VYT_NEXT'))"
+no_decoys
+ok "⏮ vuelve al inicio y ⏭ pasa al siguiente video"
 
 echo "== 10. X → tocar fuera cancela"
 clear_logs

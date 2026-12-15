@@ -320,6 +320,23 @@ public class SpeedService extends AccessibilityService {
         }
     }
 
+    /** Siguiente video (como el botón ⏭ de YouTube). */
+    void nextVideo() {
+        try {
+            PlaybackState st = yt == null ? null : yt.getPlaybackState();
+            if (st == null || (st.getActions() & PlaybackState.ACTION_SKIP_TO_NEXT) == 0) {
+                D.i("VYT_NEXT sin_soporte");
+                overlay.flash();
+                return;
+            }
+            yt.getTransportControls().skipToNext();
+            D.i("VYT_NEXT ok");
+        } catch (Exception e) {
+            D.i("VYT_NEXT error " + e);
+            overlay.flash();
+        }
+    }
+
     void seekBy(int sec) {
         long pos = posDur()[0];
         if (pos < 0) { overlay.flash(); return; }
