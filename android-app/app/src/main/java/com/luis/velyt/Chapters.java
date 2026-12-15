@@ -29,7 +29,7 @@ final class Chapters {
     }
 
     static final class Result {
-        String videoId, source = "none", error;
+        String videoId, source = "none", error, diag = "";
         final List<Item> items = new ArrayList<>();
     }
 
@@ -49,10 +49,22 @@ final class Chapters {
         try {
             String id = knownId != null && ID.matcher(knownId).matches() ? knownId : null;
             if (id == null && title != null) {
-                String q = title + (channel != null && !channel.isEmpty() ? " " + channel : "");
-                id = match(searchVideos(get(base + "/results?search_query=" + URLEncoder.encode(q, "UTF-8"))), title, durMs);
-                if (id == null && channel != null && !channel.isEmpty())
-                    id = match(searchVideos(get(base + "/results?search_query=" + URLEncoder.encode(title, "UTF-8"))), title, durMs);
+                List<String> qs = new ArrayList<>();
+                if (channel != null && !channel.isEmpty()) qs.add(title + " " + channel);
+                qs.add(title);
+                for (String q : qs) {
+                    List<Video> vs = searchVideos(get(base + "/results?search_query=" + URLEncoder.encode(q, "UTF-8")));
+                    StringBuilder d = new StringBuilder(" busqueda=" + vs.size());
+                    for (int i = 0; i < Math.min(3, vs.size()); i++) {
+                        Video v = vs.get(i);
+                        d.append(" [").append(v.id).append(' ').append(v.secs).append("s ")
+                         .append(String.format(Locale.US, "%.2f", similarity(v.title, title))).append(' ')
+                         .append(v.title.length() > 40 ? v.title.substring(0, 40) : v.title).append(']');
+                    }
+                    r.diag += d;
+                    id = match(vs, title, durMs);
+                    if (id != null) break;
+                }
             }
             if (id == null) { r.error = "video_no_encontrado"; return r; }
             r.videoId = id;
@@ -97,20 +109,42 @@ final class Chapters {
         return s == null ? "" : s.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
     }
 
-    /** El video que coincide con el título y la duración (a 2 s). null si no hay uno confiable. */
+    /** Título simplificado: minúsculas, sin tildes, sin signos ni emojis. */
+    static String loose(String s) {
+        if (s == null) return "";
+        String n = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}+", "");
+        return n.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ").trim();
+    }
+
+    /** Parecido entre dos títulos (0 a 1), por palabras en común. */
+    static double similarity(String a, String b) {
+        String x = loose(a), y = loose(b);
+        if (x.isEmpty() || y.isEmpty()) return 0;
+        if (x.equals(y)) return 1;
+        java.util.Set<String> A = new java.util.HashSet<>(java.util.Arrays.asList(x.split(" ")));
+        java.util.Set<String> B = new java.util.HashSet<>(java.util.Arrays.asList(y.split(" ")));
+        int inter = 0;
+        for (String w : A) if (B.contains(w)) inter++;
+        double jac = inter / (double) (A.size() + B.size() - inter);
+        double cont = inter / (double) Math.min(A.size(), B.size());
+        return Math.max(jac, 0.85 * cont);
+    }
+
+    /** El video que coincide por título y duración (a 3 s). null si no hay uno confiable. */
     static String match(List<Video> vs, String title, long durMs) {
-        String t = norm(title);
         long d = durMs > 0 ? durMs / 1000 : -1;
-        String titleOnly = null, durAndStart = null;
+        String best = null;
+        double bestScore = 0;
         for (Video v : vs) {
-            boolean sameT = norm(v.title).equals(t);
-            boolean sameD = d > 0 && v.secs > 0 && Math.abs(v.secs - d) <= 2;
-            if (sameT && sameD) return v.id;
-            if (sameT && titleOnly == null && d <= 0) titleOnly = v.id;
-            if (sameD && durAndStart == null && t.length() >= 8
-                    && (norm(v.title).startsWith(t) || t.startsWith(norm(v.title)))) durAndStart = v.id;
+            double sim = similarity(v.title, title);
+            boolean sameD = d > 0 && v.secs > 0 && Math.abs(v.secs - d) <= 3;
+            double score;
+            if (sameD) score = sim >= 0.45 ? 1 + sim : 0;      // la duración coincide: basta un título parecido
+            else if (d <= 0 || v.secs <= 0) score = sim >= 0.9 ? sim : 0; // sin duración: título casi igual
+            else score = 0;                                     // duraciones distintas: es otro video
+            if (score > bestScore) { bestScore = score; best = v.id; }
         }
-        return titleOnly != null ? titleOnly : durAndStart;
+        return best;
     }
 
     // ---------- Página del video ----------

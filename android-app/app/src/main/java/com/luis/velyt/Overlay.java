@@ -394,9 +394,15 @@ class Overlay {
         if (shown) current.post(this::reclamp);
     }
 
+    /** Texto tenue en lugar de la sección cuando no hay secciones. */
+    void setStatus(String t) {
+        sectionText.setText(t);
+        sectionText.setAlpha(0.55f);
+    }
+
     /** Marca la sección que se está viendo. */
     void setCurrentChapter(int i, String title) {
-        if (title != null && !title.contentEquals(sectionText.getText())) sectionText.setText(title);
+        if (title != null && !title.contentEquals(sectionText.getText())) { sectionText.setText(title); sectionText.setAlpha(1f); }
         if (i == chCurrent) return;
         chCurrent = i;
         for (int j = 0; j < chRows.size(); j++) {

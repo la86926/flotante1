@@ -359,7 +359,8 @@ public class SpeedService extends AccessibilityService {
                 if (!key.equals(chLoading)) return; // ya es otro video
                 chLoading = null;
                 D.i("VYT_CHAPTERS n=" + r.items.size() + " src=" + r.source + " id=" + r.videoId
-                        + (r.error != null ? " error=" + r.error : ""));
+                        + (r.error != null ? " error=" + r.error : "")
+                        + " | titulo=" + title + " canal=" + channel + " dur=" + dur + " mid=" + mid + r.diag);
                 if (r.error != null && r.videoId == null && !r.error.equals("video_no_encontrado")) {
                     failedKey = key; // error de red: se reintenta en 30 s
                     chRetryAt = System.currentTimeMillis() + 30000;
@@ -368,6 +369,9 @@ public class SpeedService extends AccessibilityService {
                 }
                 chItems = r.items.isEmpty() ? null : r.items;
                 overlay.setChapters(chItems, false);
+                if (chItems == null) overlay.setStatus(r.videoId == null
+                        ? ("video_no_encontrado".equals(r.error) ? "Video no ubicado" : "Sin conexión")
+                        : "Sin secciones");
                 uiTick.run();
             });
         }, "secciones").start();

@@ -19,6 +19,7 @@ public class ChaptersLiveTest {
                 if (v.secs < 600 || revisados >= 8) continue;
                 revisados++;
                 Chapters.Result r = Chapters.fetch(base, null, v.title, null, v.secs * 1000);
+                if (!v.id.equals(r.videoId)) System.out.println("   diag:" + r.diag);
                 boolean ok = v.id.equals(r.videoId);
                 if (ok) ubicados++;
                 if (!r.items.isEmpty()) conSecciones++;
@@ -28,6 +29,8 @@ public class ChaptersLiveTest {
                         + "'@" + r.items.get(1).startMs));
             }
         }
+        // Unidades de la comparación de títulos
+        System.out.println("SIM " + Chapters.similarity("Modo Oscuro Adaptativo en Safari 🔥 | iOS 27.3", "modo oscuro adaptativo en safari ios 27 3"));
         System.out.println("RESUMEN revisados=" + revisados + " ubicados=" + ubicados + " con_secciones=" + conSecciones);
         assertTrue("ningún video ubicado", ubicados > 0);
         assertTrue("ningún video con secciones", conSecciones > 0);
