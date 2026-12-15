@@ -1,0 +1,13 @@
+ChaptersLiveTest > youtubeReal STANDARD_OUT
+    BUSQUEDA 'curso completo de excel capitulos': 17 videos
+    VIDEO eZPCVg4Jk00 (5950 s) ubicado=true secciones=10 fuente=capitulos primera='Excel' segunda='Fórmulas'@213000
+    VIDEO OLIwrqjltwE (11116 s) ubicado=true secciones=0 fuente=none
+    VIDEO jqyGUK4VvjQ (17270 s) ubicado=true secciones=42 fuente=capitulos primera='Introducción al curso completo Excel' segunda='Recomendaciones del curso'@206000
+    VIDEO Aj_ftnGqQcw (11116 s) ubicado=true secciones=0 fuente=none
+    VIDEO 7fmgMflwUXA (25869 s) ubicado=true secciones=81 fuente=capitulos primera='INICIO' segunda='01 - INTRODUCCIÓN.'@79000
+    VIDEO g-g7mMraSfk (28967 s) ubicado=true secciones=0 fuente=none
+    VIDEO 8M6zWC-2URw (10226 s) ubicado=true secciones=12 fuente=capitulos primera='INTRODUCCIÓN' segunda='CAP#0 Conociendo la interfaz de excel'@34000
+    VIDEO m8i4fMUCpK0 (6780 s) ubicado=true secciones=11 fuente=momentos primera='Lección 1: Básicos de Excel' segunda='Lección 2: Formulas'@980000
+    BUSQUEDA 'tutorial completo': 19 videos
+    RESUMEN revisados=8 ubicados=8 con_secciones=5
+ChaptersLiveTest > youtubeReal PASSED
