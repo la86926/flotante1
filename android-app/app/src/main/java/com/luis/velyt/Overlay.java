@@ -211,12 +211,10 @@ class Overlay {
         panel.addView(row2, r2);
 
         // Barra delgada de avance del video (gris = todo, rojo = lo visto)
-        progress = new ProgressLine(s, dp(3));
-        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3));
-        pl.leftMargin = dp(10);
-        pl.rightMargin = dp(10);
-        pl.topMargin = dp(5);
-        pl.bottomMargin = dp(1);
+        progress = new ProgressLine(s);
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(24));
+        pl.leftMargin = dp(1);
+        pl.rightMargin = dp(1);
         panel.addView(progress, pl);
 
         // Fila 3: tiempo, sección actual y botón de la lista de secciones
@@ -459,29 +457,81 @@ class Overlay {
 
     void setProgress(float f) { progress.set(f); }
 
-    /** Línea de avance: fondo gris tenue y la parte vista en rojo YouTube. */
-    private static final class ProgressLine extends View {
+    String barEnds() {
+        int[] l = new int[2];
+        progress.getLocationOnScreen(l);
+        int y = l[1] + progress.getHeight() / 2, p = (int) progress.pad();
+        return (l[0] + p) + "," + y + " barR=" + (l[0] + progress.getWidth() - p) + "," + y;
+    }
+
+    boolean scrubbing;
+
+    /** Barra de avance: gris = todo, rojo = lo visto; el círculo blanco se desliza para moverse por el video. */
+    private final class ProgressLine extends View {
         private final android.graphics.Paint track = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Paint done = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        private final float r;
+        private final android.graphics.Paint thumb = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private float f = 0f;
-        ProgressLine(Context c, int h) {
+        private long lastLog;
+        ProgressLine(Context c) {
             super(c);
-            r = h / 2f;
             track.setColor(0x40FFFFFF);
             done.setColor(0xFFFF0033);
+            thumb.setColor(Color.WHITE);
+            thumb.setShadowLayer(dp(2), 0, dp(0.5f), 0x66000000);
+            setLayerType(LAYER_TYPE_SOFTWARE, thumb);
+            setContentDescription("Barra de avance del video");
         }
+        float pad() { return dp(9); }
         void set(float v) {
+            if (scrubbing) return;
+            setF(v);
+        }
+        private void setF(float v) {
             v = Math.max(0f, Math.min(1f, v));
             if (Math.abs(v - f) < 0.0005f) return;
             f = v;
             invalidate();
         }
         float get() { return f; }
+        private float fracAt(float x) { return (x - pad()) / Math.max(1f, getWidth() - 2 * pad()); }
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    if (!s.canSeek()) { flash(); return false; }
+                    scrubbing = true;
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    move(e.getX(), true);
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    move(e.getX(), false);
+                    return true;
+                case MotionEvent.ACTION_UP:
+                    move(e.getX(), true);
+                    scrubbing = false;
+                    s.scrubEnd(f);
+                    invalidate();
+                    return true;
+                case MotionEvent.ACTION_CANCEL:
+                    scrubbing = false;
+                    invalidate();
+                    return true;
+            }
+            return false;
+        }
+        private void move(float x, boolean force) {
+            setF(fracAt(x));
+            String t = s.scrubPreview(f);
+            long now = android.os.SystemClock.uptimeMillis();
+            if (force || now - lastLog > 250) { lastLog = now; D.i("VYT_SCRUB preview=" + t.replace(" ", "")); }
+        }
         @Override protected void onDraw(Canvas c) {
-            float w = getWidth(), h = getHeight();
-            c.drawRoundRect(0, 0, w, h, r, r, track);
-            if (f > 0) c.drawRoundRect(0, 0, Math.max(h, w * f), h, r, r, done);
+            float w = getWidth(), h = getHeight(), p = pad(), cy = h / 2f;
+            float th = dp(scrubbing ? 6 : 4), r = th / 2f;
+            float x = p + (w - 2 * p) * f;
+            c.drawRoundRect(p, cy - r, w - p, cy + r, r, r, track);
+            c.drawRoundRect(p, cy - r, Math.max(p + th, x), cy + r, r, r, done);
+            c.drawCircle(x, cy, dp(scrubbing ? 8 : 6), thumb);
         }
     }
 
@@ -860,7 +910,7 @@ class Overlay {
                     + " shot=" + center(shotBtn) + " shott=" + center(shotTimeBtn) + " cover=" + center(coverBtn)
                     + " m5=" + center(skipM5) + " p10=" + center(skipP10)
                     + " start=" + center(startBtn) + " next=" + center(nextBtn)
-                    + String.format(Locale.US, " prog=%.3f", progress.get())
+                    + String.format(Locale.US, " prog=%.3f", progress.get()) + " barL=" + barEnds()
                     + (listBtn.getVisibility() == View.VISIBLE ? " list=" + center(listBtn) : "")
                     + " lista=" + (listOpen && chScroll.getVisibility() == View.VISIBLE ? "open" : "closed")
                     + (chRows.size() > 2 && chScroll.getVisibility() == View.VISIBLE ? " ch2=" + center(chRows.get(2)) : "")

@@ -337,6 +337,43 @@ public class SpeedService extends AccessibilityService {
         }
     }
 
+    boolean canSeek() {
+        try {
+            PlaybackState st = yt == null ? null : yt.getPlaybackState();
+            return st != null && (st.getActions() & PlaybackState.ACTION_SEEK_TO) != 0 && posDur()[1] > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Mientras se desliza la barra: el reloj y la sección muestran el punto elegido. */
+    String scrubPreview(float f) {
+        long dur = posDur()[1];
+        long ms = (long) (f * Math.max(0, dur));
+        String t = Frame.clock(ms) + " / " + Frame.clock(dur);
+        overlay.setClock(t);
+        showChapterAt(ms);
+        return t;
+    }
+
+    private long holdMs = -1, holdUntil;
+
+    void scrubEnd(float f) {
+        long dur = posDur()[1];
+        if (dur <= 0) return;
+        long ms = (long) (f * dur);
+        holdMs = ms;
+        holdUntil = android.os.SystemClock.uptimeMillis() + 1500; // hasta que YouTube confirme el salto
+        seekTo(ms);
+    }
+
+    private void showChapterAt(long ms) {
+        if (chItems == null || ms < 0) return;
+        int i = 0;
+        for (int j = 0; j < chItems.size(); j++) if (chItems.get(j).startMs <= ms + 300) i = j;
+        overlay.setCurrentChapter(i, chItems.get(i).title);
+    }
+
     void seekBy(int sec) {
         long pos = posDur()[0];
         if (pos < 0) { overlay.flash(); return; }
@@ -400,17 +437,18 @@ public class SpeedService extends AccessibilityService {
             h.removeCallbacks(this);
             if (overlay == null || !overlay.shown) return;
             loadChapters();
+            if (overlay.scrubbing) { h.postDelayed(this, 250); return; } // el dedo manda mientras se desliza
             long[] pd = posDur();
+            if (holdMs >= 0) {
+                if (android.os.SystemClock.uptimeMillis() < holdUntil && Math.abs(pd[0] - holdMs) > 1500) pd[0] = holdMs;
+                else holdMs = -1;
+            }
             if (pd[0] >= 0) {
                 overlay.setClock(Frame.clock(pd[0]) + (pd[1] > 0 ? " / " + Frame.clock(pd[1]) : ""));
                 overlay.setProgress(pd[1] > 0 ? pd[0] / (float) pd[1] : 0f);
                 overlay.setTime(Frame.clock(pd[0]));
             }
-            if (chItems != null && pd[0] >= 0) {
-                int i = 0;
-                for (int j = 0; j < chItems.size(); j++) if (chItems.get(j).startMs <= pd[0] + 300) i = j;
-                overlay.setCurrentChapter(i, chItems.get(i).title);
-            }
+            if (pd[0] >= 0) showChapterAt(pd[0]);
             h.postDelayed(this, 250);
         }
     };

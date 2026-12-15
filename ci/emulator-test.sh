@@ -393,6 +393,25 @@ wait_for "FAKEYT skip_next" 5 || fail "⏭ no pasó al siguiente video ($(last '
 no_decoys
 ok "⏮ vuelve al inicio y ⏭ pasa al siguiente video"
 
+echo "== 9g. Deslizar el círculo de la barra para moverse por el video"
+clear_logs
+read_pos
+P=$(last_any "VYT_POS mode=expanded")
+read -r BLX BLY <<<"$(xy barL "$P")"
+read -r BRX BRY <<<"$(xy barR "$P")"
+[[ -n "$BLX" && -n "$BRX" ]] || fail "no se ubicó la barra: $P"
+X0=$((BLX + (BRX-BLX)/10)); X1=$((BLX + (BRX-BLX)*7/10))
+adb shell input swipe "$X0" "$BLY" "$X1" "$BLY" 1500
+wait_for "FAKEYT seek_to=" 6 || fail "deslizar la barra no movió el video"
+S=$(last "FAKEYT seek_to=" | grep -oE '[0-9]+$')
+(( S >= 390000 && S <= 450000 )) || fail "la barra llevó a $S (esperado cerca de 420000)"
+N=$(logs | grep -c "VYT_SCRUB preview=")
+(( N >= 3 )) || fail "el reloj no mostró el tiempo mientras se deslizaba ($N)"
+logs | grep "VYT_SCRUB preview=" | grep -qE "preview=[0-9]+:[0-9]{2}/10:00" || fail "el reloj de la vista previa no tiene la forma transcurrido/total"
+logs | grep -q "VYT_MOVED" && fail "deslizar la barra movió el panel"
+no_decoys
+ok "la barra se desliza, el reloj muestra el punto elegido y el video salta ahí ($S ms)"
+
 echo "== 10. X → tocar fuera cancela"
 clear_logs
 read_pos
