@@ -60,6 +60,7 @@ class Overlay {
     private ScrollViewLite chScroll;
     private TextView timeText, sectionText, listBtn, skipM5, skipP10;
     private ImageView startBtn, nextBtn;
+    private ProgressLine progress;
     private final List<TextView> chRows = new ArrayList<>();
     boolean listOpen;
     private int chCurrent = -2;
@@ -208,6 +209,15 @@ class Overlay {
         LinearLayout.LayoutParams r2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         r2.topMargin = dp(2);
         panel.addView(row2, r2);
+
+        // Barra delgada de avance del video (gris = todo, rojo = lo visto)
+        progress = new ProgressLine(s, dp(3));
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3));
+        pl.leftMargin = dp(10);
+        pl.rightMargin = dp(10);
+        pl.topMargin = dp(5);
+        pl.bottomMargin = dp(1);
+        panel.addView(progress, pl);
 
         // Fila 3: tiempo, sección actual y botón de la lista de secciones
         row3 = new LinearLayout(s);
@@ -444,6 +454,34 @@ class Overlay {
         if (shown) {
             current.post(this::reclamp);
             current.postDelayed(this::logPos, 250);
+        }
+    }
+
+    void setProgress(float f) { progress.set(f); }
+
+    /** Línea de avance: fondo gris tenue y la parte vista en rojo YouTube. */
+    private static final class ProgressLine extends View {
+        private final android.graphics.Paint track = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint done = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final float r;
+        private float f = 0f;
+        ProgressLine(Context c, int h) {
+            super(c);
+            r = h / 2f;
+            track.setColor(0x40FFFFFF);
+            done.setColor(0xFFFF0033);
+        }
+        void set(float v) {
+            v = Math.max(0f, Math.min(1f, v));
+            if (Math.abs(v - f) < 0.0005f) return;
+            f = v;
+            invalidate();
+        }
+        float get() { return f; }
+        @Override protected void onDraw(Canvas c) {
+            float w = getWidth(), h = getHeight();
+            c.drawRoundRect(0, 0, w, h, r, r, track);
+            if (f > 0) c.drawRoundRect(0, 0, Math.max(h, w * f), h, r, r, done);
         }
     }
 
@@ -822,6 +860,7 @@ class Overlay {
                     + " shot=" + center(shotBtn) + " shott=" + center(shotTimeBtn) + " cover=" + center(coverBtn)
                     + " m5=" + center(skipM5) + " p10=" + center(skipP10)
                     + " start=" + center(startBtn) + " next=" + center(nextBtn)
+                    + String.format(Locale.US, " prog=%.3f", progress.get())
                     + (listBtn.getVisibility() == View.VISIBLE ? " list=" + center(listBtn) : "")
                     + " lista=" + (listOpen && chScroll.getVisibility() == View.VISIBLE ? "open" : "closed")
                     + (chRows.size() > 2 && chScroll.getVisibility() == View.VISIBLE ? " ch2=" + center(chRows.get(2)) : "")

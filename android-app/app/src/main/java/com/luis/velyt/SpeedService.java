@@ -403,6 +403,7 @@ public class SpeedService extends AccessibilityService {
             long[] pd = posDur();
             if (pd[0] >= 0) {
                 overlay.setClock(Frame.clock(pd[0]) + (pd[1] > 0 ? " / " + Frame.clock(pd[1]) : ""));
+                overlay.setProgress(pd[1] > 0 ? pd[0] / (float) pd[1] : 0f);
                 overlay.setTime(Frame.clock(pd[0]));
             }
             if (chItems != null && pd[0] >= 0) {

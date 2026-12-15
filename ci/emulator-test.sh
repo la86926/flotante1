@@ -334,6 +334,8 @@ expand
 read_pos
 P=$(last_any "VYT_POS mode=expanded")
 [[ "$P" =~ time=[0-9]+:[0-9]{2}/10:00 ]] || fail "el tiempo no tiene la forma transcurrido/total: $P"
+PR=$(echo "$P" | grep -oE 'prog=[0-9.]+' | cut -d= -f2)
+python3 -c "import sys; p=float('$PR' or 0); sys.exit(0 if 0.15 < p < 0.4 else 1)" || fail "la barra de avance no corresponde al tiempo ($PR): $P"
 [[ -n "$QX" ]] || fail "no aparece el botón de secciones: $P"
 clear_logs
 tap "$QX" "$QY"
