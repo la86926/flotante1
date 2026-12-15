@@ -50,6 +50,14 @@ public class PlayerActivity extends Activity {
         super.onCreate(b);
 
         session = new MediaSession(this, "fakeyt");
+        session.setCallback(new MediaSession.Callback() {
+            @Override public void onSeekTo(long p) {
+                publish();
+                pos = p;
+                Log.i(T, "FAKEYT seek_to=" + p);
+                publish();
+            }
+        });
         session.setActive(true);
         publish();
         loadVideo(getIntent());
@@ -160,6 +168,7 @@ public class PlayerActivity extends Activity {
 
     /** Como YouTube: cada video tiene su título en la sesión multimedia. */
     private String lastTitle;
+    private long pos = 120000, posAt = android.os.SystemClock.elapsedRealtime();
 
     private static android.graphics.Bitmap portada() {
         android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(640, 360, android.graphics.Bitmap.Config.ARGB_8888);
@@ -172,6 +181,8 @@ public class PlayerActivity extends Activity {
         if (t == null) t = "Video 1";
         if (lastTitle != null && !lastTitle.equals(t)) { speed = 1f; Log.i(T, "FAKEYT newvideo speed=1.00"); }
         lastTitle = t;
+        pos = 120000;
+        posAt = android.os.SystemClock.elapsedRealtime();
         session.setMetadata(new android.media.MediaMetadata.Builder()
                 .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, t)
                 .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, 600000)
@@ -194,9 +205,13 @@ public class PlayerActivity extends Activity {
     }
 
     private void publish() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (playing) pos += now - posAt;
+        posAt = now;
         session.setPlaybackState(new PlaybackState.Builder()
-                .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, 120000, 1f)
-                .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE)
+                .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, pos, 1f, now)
+                .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
+                        | PlaybackState.ACTION_SEEK_TO)
                 .build());
     }
 

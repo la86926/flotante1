@@ -55,6 +55,25 @@ jobs:
           git add -A && git commit -qm "build ${{ github.sha }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-build
 
+      - name: Secciones con YouTube real (informativo)
+        continue-on-error: true
+        working-directory: android-app
+        run: |
+          set -o pipefail
+          gradle :app:testReleaseUnitTest --tests '*ChaptersLiveTest*' --no-daemon 2>&1 | tee $RUNNER_TEMP/live.log
+
+      - name: Guardar resultado en la rama ci-live
+        if: always()
+        run: |
+          mkdir -p cl && cd cl
+          grep -E "BUSQUEDA|VIDEO |RESUMEN|ChaptersLiveTest|FAILED|AssertionError|Exception|What went wrong" $RUNNER_TEMP/live.log | head -80 > live.txt || true
+          echo "${{ github.sha }}" > commit.txt
+          git init -q -b ci-live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "live ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-live
+
       - name: Verificar APK
         run: |
           APK=android-app/app/build/outputs/apk/release/app-release.apk

@@ -277,8 +277,124 @@ public class SpeedService extends AccessibilityService {
         }
     }
 
+    // ---------- Tiempo, saltos y secciones ----------
+
+    /** {posición, duración} en ms según YouTube (la posición avanza sola mientras se reproduce). */
+    long[] posDur() {
+        long pos = -1, dur = -1;
+        try {
+            if (yt != null) {
+                PlaybackState st = yt.getPlaybackState();
+                if (st != null) {
+                    pos = st.getPosition();
+                    if (pos >= 0 && st.getState() == PlaybackState.STATE_PLAYING && st.getLastPositionUpdateTime() > 0) {
+                        float rate = st.getPlaybackSpeed();
+                        if (Math.abs(rate - 1f) < 0.01f && target > 0.2f) rate = target; // YouTube puede informar 1x aunque vaya más rápido
+                        pos += (long) ((android.os.SystemClock.elapsedRealtime() - st.getLastPositionUpdateTime()) * rate);
+                    }
+                }
+                MediaMetadata m = yt.getMetadata();
+                if (m != null) dur = m.getLong(MediaMetadata.METADATA_KEY_DURATION);
+            }
+        } catch (Exception ignored) { }
+        if (dur > 0 && pos > dur) pos = dur;
+        return new long[]{pos, dur};
+    }
+
+    void seekTo(long ms) {
+        try {
+            PlaybackState st = yt == null ? null : yt.getPlaybackState();
+            if (st == null || (st.getActions() & PlaybackState.ACTION_SEEK_TO) == 0) {
+                D.i("VYT_SEEK sin_soporte");
+                overlay.flash();
+                return;
+            }
+            long dur = posDur()[1];
+            long t = Math.max(0, dur > 0 ? Math.min(ms, dur - 500) : ms);
+            yt.getTransportControls().seekTo(t);
+            D.i("VYT_SEEK to=" + t);
+            h.postDelayed(uiTick, 120);
+        } catch (Exception e) {
+            D.i("VYT_SEEK error " + e);
+            overlay.flash();
+        }
+    }
+
+    void seekBy(int sec) {
+        long pos = posDur()[0];
+        if (pos < 0) { overlay.flash(); return; }
+        seekTo(pos + sec * 1000L);
+    }
+
+    // Secciones del video actual
+    private String chKey, chLoading;
+    private java.util.List<Chapters.Item> chItems;
+    private long chRetryAt;
+
+    private String chapterBase() {
+        String b = getSharedPreferences("ajustes", MODE_PRIVATE).getString("yt_base", null);
+        return b != null ? b : "https://www.youtube.com";
+    }
+
+    private void loadChapters() {
+        if (yt == null) return;
+        MediaMetadata m;
+        try { m = yt.getMetadata(); } catch (Exception e) { return; }
+        if (m == null) return;
+        final String title = m.getString(MediaMetadata.METADATA_KEY_TITLE);
+        if (title == null || title.trim().isEmpty()) return;
+        final long dur = m.getLong(MediaMetadata.METADATA_KEY_DURATION);
+        final String key = title + "|" + dur;
+        if (key.equals(chKey) || key.equals(chLoading)) return;
+        if (System.currentTimeMillis() < chRetryAt && key.equals(failedKey)) return;
+        final String channel = m.getString(MediaMetadata.METADATA_KEY_ARTIST);
+        final String mid = m.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
+        final String base = chapterBase();
+        chLoading = key;
+        chItems = null;
+        overlay.setChapters(null, true);
+        new Thread(() -> {
+            Chapters.Result r = Chapters.fetch(base, mid, title, channel, dur);
+            h.post(() -> {
+                if (!key.equals(chLoading)) return; // ya es otro video
+                chLoading = null;
+                D.i("VYT_CHAPTERS n=" + r.items.size() + " src=" + r.source + " id=" + r.videoId
+                        + (r.error != null ? " error=" + r.error : ""));
+                if (r.error != null && r.videoId == null && !r.error.equals("video_no_encontrado")) {
+                    failedKey = key; // error de red: se reintenta en 30 s
+                    chRetryAt = System.currentTimeMillis() + 30000;
+                } else {
+                    chKey = key;
+                }
+                chItems = r.items.isEmpty() ? null : r.items;
+                overlay.setChapters(chItems, false);
+                uiTick.run();
+            });
+        }, "secciones").start();
+    }
+    private String failedKey;
+
+    final Runnable uiTick = new Runnable() {
+        @Override public void run() {
+            h.removeCallbacks(this);
+            if (overlay == null || !overlay.shown) return;
+            loadChapters();
+            long[] pd = posDur();
+            if (pd[0] >= 0) {
+                overlay.setClock(Frame.clock(pd[0]) + (pd[1] > 0 ? " / " + Frame.clock(pd[1]) : ""));
+                overlay.setTime(Frame.clock(pd[0]));
+            }
+            if (chItems != null && pd[0] >= 0) {
+                int i = 0;
+                for (int j = 0; j < chItems.size(); j++) if (chItems.get(j).startMs <= pd[0] + 300) i = j;
+                overlay.setCurrentChapter(i, chItems.get(i).title);
+            }
+            h.postDelayed(this, 250);
+        }
+    };
+
     void periodic() {
-        if (overlay != null && overlay.shown && Build.VERSION.SDK_INT >= 30) overlay.setTime(Frame.clock(Frame.info(this).pos));
+        if (overlay != null && overlay.shown) { h.removeCallbacks(uiTick); h.post(uiTick); }
         trySessions();
         if (audio != null && audio.isMusicActive()) lastAudio = System.currentTimeMillis();
         updateForeground();
@@ -359,7 +475,9 @@ public class SpeedService extends AccessibilityService {
             if (key != null) shownKey = key;
             h.removeCallbacks(hideRun);
             hidePending = false;
+            boolean was = overlay.shown;
             overlay.show();
+            if (!was) h.post(uiTick);
         } else if (dismissed || automator.busy) {
             h.removeCallbacks(hideRun);
             hidePending = false;

@@ -28,6 +28,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // Solo para la prueba automática en el emulador (servidor local de prueba).
+        String base = getIntent() != null ? getIntent().getStringExtra("yt_base") : null;
+        if (base != null && base.startsWith("http://10.0.2.2:"))
+            getSharedPreferences("ajustes", MODE_PRIVATE).edit().putString("yt_base", base).commit();
         getWindow().setStatusBarColor(Color.WHITE);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 

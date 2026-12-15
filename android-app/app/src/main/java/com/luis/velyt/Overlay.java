@@ -31,6 +31,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -53,6 +55,13 @@ class Overlay {
     private final int slop;
 
     private final LinearLayout panel, closeCard;
+    // Filas nuevas: saltos de tiempo, tiempo + sección, y lista de secciones
+    private LinearLayout row1, row3, chList;
+    private ScrollViewLite chScroll;
+    private TextView timeText, sectionText, listBtn, skipM5, skipP10;
+    private final List<TextView> chRows = new ArrayList<>();
+    boolean listOpen;
+    private int chCurrent = -2;
     private final TextView minus, label, plus, bubble, close, optNext, optReopen;
     private final ImageView minimize, shotBtn, coverBtn;
     private float k = 1f; // en pantallas angostas los botones se achican para que quepan todos
@@ -90,12 +99,15 @@ class Overlay {
 
         // ----- Panel -----
         panel = new LinearLayout(s);
-        panel.setOrientation(LinearLayout.HORIZONTAL);
-        panel.setGravity(Gravity.CENTER_VERTICAL);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        row1 = new LinearLayout(s);
+        row1.setOrientation(LinearLayout.HORIZONTAL);
+        row1.setGravity(Gravity.CENTER_VERTICAL);
+        panel.addView(row1, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         Point sc0 = screen();
         k = Math.min(1f, (Math.min(sc0.x, sc0.y) / s.getResources().getDisplayMetrics().density - 60f) / 300f);
         panel.setPadding(dp(5), dp(5), dp(5), dp(5));
-        panel.setBackground(round(BG, dp(29)));
+        panel.setBackground(round(BG, dp(26)));
 
         minus = circleButton("−", 24, "Bajar velocidad");
         plus = circleButton("+", 24, "Subir velocidad");
@@ -149,16 +161,94 @@ class Overlay {
         coverBtn.setContentDescription("Portada del video");
 
         int hh = dp(42 * k);
-        panel.addView(minus, new LinearLayout.LayoutParams(hh, hh));
-        panel.addView(label, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, hh));
-        panel.addView(plus, new LinearLayout.LayoutParams(hh, hh));
+        row1.addView(minus, new LinearLayout.LayoutParams(hh, hh));
+        row1.addView(label, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, hh));
+        row1.addView(plus, new LinearLayout.LayoutParams(hh, hh));
         View line = separator();
-        panel.addView(shotBtn, new LinearLayout.LayoutParams(dp(38 * k), hh));
-        panel.addView(shotTimeBtn, new LinearLayout.LayoutParams(hh, hh));
-        panel.addView(coverBtn, new LinearLayout.LayoutParams(dp(38 * k), hh));
+        row1.addView(shotBtn, new LinearLayout.LayoutParams(dp(38 * k), hh));
+        row1.addView(shotTimeBtn, new LinearLayout.LayoutParams(hh, hh));
+        row1.addView(coverBtn, new LinearLayout.LayoutParams(dp(38 * k), hh));
         View line2 = separator();
-        panel.addView(minimize, new LinearLayout.LayoutParams(dp(36 * k), hh));
-        panel.addView(close, new LinearLayout.LayoutParams(dp(36 * k), hh));
+        row1.addView(minimize, new LinearLayout.LayoutParams(dp(36 * k), hh));
+        row1.addView(close, new LinearLayout.LayoutParams(dp(36 * k), hh));
+
+        // Fila 2: retroceder / adelantar
+        LinearLayout row2 = new LinearLayout(s);
+        row2.setOrientation(LinearLayout.HORIZONTAL);
+        row2.setGravity(Gravity.CENTER_VERTICAL);
+        int[] jumps = {-60, -30, -20, -15, -10, -5, 5, 10, 15, 20, 30, 60};
+        for (int j : jumps) {
+            if (j == 5) {
+                View mid = new View(s);
+                mid.setBackgroundColor(0x33FFFFFF);
+                LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(dp(1), dp(18 * k));
+                mp.leftMargin = mp.rightMargin = dp(2);
+                row2.addView(mid, mp);
+            }
+            TextView b = new TextView(s);
+            b.setText((j < 0 ? "−" : "+") + Math.abs(j));
+            b.setTextColor(0xE6FFFFFF);
+            b.setTextSize(11.5f * Math.max(0.85f, k));
+            b.setGravity(Gravity.CENTER);
+            b.setIncludeFontPadding(false);
+            b.setSingleLine(true);
+            b.setContentDescription((j < 0 ? "Retroceder " : "Adelantar ") + Math.abs(j) + " segundos");
+            final int sec = j;
+            b.setOnTouchListener(new Drag(() -> s.seekBy(sec)));
+            row2.addView(b, new LinearLayout.LayoutParams(0, dp(34 * k), 1f));
+            if (j == -5) skipM5 = b;
+            if (j == 10) skipP10 = b;
+        }
+        row2.setOnTouchListener(new Drag(null));
+        LinearLayout.LayoutParams r2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        r2.topMargin = dp(2);
+        panel.addView(row2, r2);
+
+        // Fila 3: tiempo, sección actual y botón de la lista de secciones
+        row3 = new LinearLayout(s);
+        row3.setOrientation(LinearLayout.HORIZONTAL);
+        row3.setGravity(Gravity.CENTER_VERTICAL);
+        row3.setPadding(dp(8), 0, dp(2), 0);
+        timeText = new TextView(s);
+        timeText.setTextColor(Color.WHITE);
+        timeText.setTextSize(12.5f * Math.max(0.85f, k));
+        timeText.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        timeText.setSingleLine(true);
+        timeText.setText("0:00");
+        row3.addView(timeText, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30 * k)));
+        timeText.setGravity(Gravity.CENTER_VERTICAL);
+        sectionText = new TextView(s);
+        sectionText.setTextColor(0xCCFFFFFF);
+        sectionText.setTextSize(12.5f * Math.max(0.85f, k));
+        sectionText.setSingleLine(true);
+        sectionText.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        sectionText.setGravity(Gravity.CENTER_VERTICAL);
+        sectionText.setPadding(dp(10), 0, dp(4), 0);
+        sectionText.setOnTouchListener(new Drag(this::toggleList));
+        row3.addView(sectionText, new LinearLayout.LayoutParams(0, dp(30 * k), 1f));
+        listBtn = new TextView(s);
+        listBtn.setTextColor(Color.WHITE);
+        listBtn.setTextSize(15);
+        listBtn.setGravity(Gravity.CENTER);
+        listBtn.setIncludeFontPadding(false);
+        listBtn.setBackground(round(0x26FFFFFF, dp(12)));
+        listBtn.setContentDescription("Secciones del video");
+        listBtn.setOnTouchListener(new Drag(this::toggleList));
+        row3.addView(listBtn, new LinearLayout.LayoutParams(dp(40 * k), dp(26 * k)));
+        row3.setOnTouchListener(new Drag(null));
+        panel.addView(row3, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // Lista de secciones (se despliega con el botón; solo ese botón la oculta)
+        chScroll = new ScrollViewLite(s, dp(200 * k));
+        chScroll.setVerticalScrollBarEnabled(true);
+        chList = new LinearLayout(s);
+        chList.setOrientation(LinearLayout.VERTICAL);
+        chScroll.addView(chList);
+        LinearLayout.LayoutParams lpL = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpL.topMargin = dp(4);
+        panel.addView(chScroll, lpL);
+        listOpen = prefs.getBoolean("lista", false);
+        setChapters(null, false);
 
         // ----- Burbuja -----
         bubble = new TextView(s);
@@ -271,6 +361,83 @@ class Overlay {
         savePos();
     }
 
+    // ---------- Tiempo y secciones ----------
+
+    void setClock(String t) { if (!t.contentEquals(timeText.getText())) timeText.setText(t); }
+
+    /** Lista de secciones del video actual (null o vacía = no tiene). */
+    void setChapters(List<Chapters.Item> items, boolean loading) {
+        chList.removeAllViews();
+        chRows.clear();
+        chCurrent = -2;
+        boolean has = items != null && !items.isEmpty();
+        if (has) {
+            for (int i = 0; i < items.size(); i++) {
+                Chapters.Item it = items.get(i);
+                TextView r = new TextView(s);
+                r.setText(Frame.clock(it.startMs) + "   " + it.title);
+                r.setTextColor(0xE6FFFFFF);
+                r.setTextSize(13);
+                r.setSingleLine(true);
+                r.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                r.setPadding(dp(10), dp(8), dp(10), dp(8));
+                final long ms = it.startMs;
+                r.setOnClickListener(x -> s.seekTo(ms)); // clic normal: así la lista se puede desplazar
+                chList.addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                chRows.add(r);
+            }
+        }
+        sectionText.setText(has ? "" : loading ? "…" : "");
+        listBtn.setVisibility(has ? View.VISIBLE : View.GONE);
+        listBtn.setText(listOpen ? "⌃" : "☰");
+        chScroll.setVisibility(has && listOpen ? View.VISIBLE : View.GONE);
+        if (shown) current.post(this::reclamp);
+    }
+
+    /** Marca la sección que se está viendo. */
+    void setCurrentChapter(int i, String title) {
+        if (title != null && !title.contentEquals(sectionText.getText())) sectionText.setText(title);
+        if (i == chCurrent) return;
+        chCurrent = i;
+        for (int j = 0; j < chRows.size(); j++) {
+            TextView r = chRows.get(j);
+            boolean on = j == i;
+            r.setBackground(on ? round(0x33FFFFFF, dp(10)) : null);
+            r.setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        }
+        if (listOpen && i >= 0 && i < chRows.size()) {
+            final View r = chRows.get(i);
+            chScroll.post(() -> chScroll.smoothScrollTo(0, Math.max(0, r.getTop() - dp(40))));
+        }
+    }
+
+    private void toggleList() {
+        if (chRows.isEmpty()) return;
+        listOpen = !listOpen;
+        prefs.edit().putBoolean("lista", listOpen).apply();
+        listBtn.setText(listOpen ? "⌃" : "☰");
+        chScroll.setVisibility(listOpen ? View.VISIBLE : View.GONE);
+        D.i("VYT_LIST " + (listOpen ? "open" : "closed"));
+        int c = chCurrent;
+        chCurrent = -2;
+        setCurrentChapter(c, null);
+        if (shown) {
+            current.post(this::reclamp);
+            current.postDelayed(this::logPos, 250);
+        }
+    }
+
+    /** ScrollView con altura máxima. */
+    private static final class ScrollViewLite extends android.widget.ScrollView {
+        private final int maxH;
+        ScrollViewLite(Context c, int maxH) { super(c); this.maxH = maxH; }
+        @Override
+        protected void onMeasure(int w, int h) {
+            int lim = Math.min(maxH, (int) (getResources().getDisplayMetrics().heightPixels * 0.35f));
+            super.onMeasure(w, MeasureSpec.makeMeasureSpec(lim, MeasureSpec.AT_MOST));
+        }
+    }
+
     void setTime(String t) { if (!t.equals(shotTimeLabel.getText().toString())) shotTimeLabel.setText(t); }
 
     private View separator() {
@@ -279,7 +446,7 @@ class Overlay {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(1), dp(24));
         p.leftMargin = dp(4 * k);
         p.rightMargin = dp(2 * k);
-        panel.addView(v, p);
+        row1.addView(v, p);
         return v;
     }
 
@@ -632,7 +799,12 @@ class Overlay {
         } else {
             D.i("VYT_POS mode=expanded minus=" + center(minus) + " label=" + center(label)
                     + " plus=" + center(plus) + " min=" + center(minimize) + " close=" + center(close)
-                    + " shot=" + center(shotBtn) + " shott=" + center(shotTimeBtn) + " cover=" + center(coverBtn));
+                    + " shot=" + center(shotBtn) + " shott=" + center(shotTimeBtn) + " cover=" + center(coverBtn)
+                    + " m5=" + center(skipM5) + " p10=" + center(skipP10)
+                    + (listBtn.getVisibility() == View.VISIBLE ? " list=" + center(listBtn) : "")
+                    + " lista=" + (listOpen && chScroll.getVisibility() == View.VISIBLE ? "open" : "closed")
+                    + (chRows.size() > 2 && chScroll.getVisibility() == View.VISIBLE ? " ch2=" + center(chRows.get(2)) : "")
+                    + " time=" + timeText.getText().toString().replace(" ", "") + " section=" + sectionText.getText().toString().replace(' ', '_'));
         }
     }
 
@@ -675,15 +847,26 @@ class Overlay {
                         v.setAlpha(onTap != null ? 0.85f : 1f);
                     }
                     if (dragging && shown && mode == MODE_DOCK) {
-                        // Escondido en el borde: solo sube o baja; jalarlo hacia adentro lo devuelve.
-                        if ((dockSide == 1 ? dx : -dx) > dp(28)) { gone = true; v.setAlpha(1f); undock(); return true; }
+                        // Escondido en el borde: solo sube o baja; un pequeño jalón hacia adentro lo devuelve.
+                        if ((dockSide == 1 ? dx : -dx) > dp(12) && Math.abs(dx) > Math.abs(dy)) { gone = true; v.setAlpha(1f); undock(); return true; }
                         int[] c = clampXY(lp.x, startY + (int) dy);
                         lp.y = c[1];
                         try { wm.updateViewLayout(current, lp); } catch (Exception ignored) { }
                         return true;
                     }
+                    if (dragging && shown && v == bubble && mode == MODE_BUBBLE) {
+                        // Apenas la burbuja toca el borde izquierdo o derecho, se esconde.
+                        int want = startX + (int) dx, w = current.getWidth() > 0 ? current.getWidth() : dp(56);
+                        int side = want <= 0 && dx < 0 ? 1 : want >= screen().x - w && dx > 0 ? 2 : 0;
+                        if (side != 0) {
+                            gone = true;
+                            v.setAlpha(1f);
+                            lp.y = clampXY(lp.x, startY + (int) dy)[1];
+                            dock(side);
+                            return true;
+                        }
+                    }
                     if (dragging && shown) {
-                        if (v == bubble) v.setAlpha(nearEdge(e.getRawX()) != 0 ? 0.4f : 0.85f); // aviso: se va a esconder
                         int[] c = clampXY(startX + (int) dx, startY + (int) dy);
                         lp.x = c[0];
                         lp.y = c[1];
@@ -695,8 +878,6 @@ class Overlay {
                 case MotionEvent.ACTION_UP:
                     v.setAlpha(v == minimize ? 0.85f : 1f);
                     if (dragging) {
-                        int side = v == bubble && mode == MODE_BUBBLE ? nearEdge(e.getRawX()) : 0;
-                        if (side != 0) { dock(side); return true; }
                         savePos();
                         D.i("VYT_MOVED x=" + lp.x + " y=" + lp.y);
                         v.postDelayed(Overlay.this::logPos, 150);

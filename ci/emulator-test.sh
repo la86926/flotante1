@@ -75,6 +75,9 @@ read_pos() {
   read -r FX FY <<<"$(xy shot "$P")"
   read -r GX GY <<<"$(xy shott "$P")"
   read -r KX KY <<<"$(xy cover "$P")"
+  read -r M5X M5Y <<<"$(xy m5 "$P")"
+  read -r P10X P10Y <<<"$(xy p10 "$P")"
+  read -r QX QY <<<"$(xy list "$P")"
 }
 # El menú de YouTube debe abrirse y cerrarse SIEMPRE con la cubierta puesta (que no se vea).
 cover_ok() {
@@ -134,10 +137,17 @@ adb logcat -c
 clear_logs
 adb shell cmd notification allow_listener com.luis.velyt/com.luis.velyt.MediaListener || true
 adb shell pm grant com.luis.velyt android.permission.POST_NOTIFICATIONS 2>/dev/null || true
+# Servidor local que imita las páginas de YouTube (búsqueda y video con secciones)
+( cd "$(dirname "$0")/yt" && python3 -m http.server 8765 >/dev/null 2>&1 & )
+sleep 1
 adb shell settings put secure enabled_accessibility_services com.luis.velyt/com.luis.velyt.SpeedService
 adb shell settings put secure accessibility_enabled 1
 wait_for "VYT_READY" 30 || fail "el servicio de accesibilidad no arrancó"
 ok "app instalada y servicio activo"
+adb shell am start -W -n com.luis.velyt/.MainActivity --es yt_base http://10.0.2.2:8765 >/dev/null
+sleep 1
+adb shell input keyevent KEYCODE_HOME
+sleep 1
 
 echo "== 1. Sin video: no debe aparecer"
 adb shell am start -W -n $YT/com.test.fakeyt.HomeActivity >/dev/null
@@ -308,6 +318,64 @@ sleep 1
 adb shell ls "/sdcard/Pictures/VelocidadYT\ de\ L/" | grep -q "(portada).png" || fail "la portada no está en la carpeta de fotos"
 no_decoys
 ok "portada guardada ($(echo "$N3" | grep -oE 'size=[0-9x]+'))"
+
+echo "== 9d. Tiempo real, saltos y secciones"
+wait_for_any() { local i; for ((i=0; i<$2*4; i++)); do alllogs | grep -qE "$1" && return 0; sleep 0.25; done; return 1; }
+wait_for_any "VYT_CHAPTERS n=4 src=capitulos id=abcdefghijk" 20 || fail "no cargó las secciones ($(last_any VYT_CHAPTERS))"
+sleep 1
+clear_logs
+adb shell input keyevent KEYCODE_HOME >/dev/null; sleep 0.3
+adb shell am start -W -n $YT/com.test.fakeyt.PlayerActivity >/dev/null
+wait_for "VYT_STATE overlay=shown" 10 || true
+expand
+read_pos
+P=$(last_any "VYT_POS mode=expanded")
+[[ "$P" =~ time=[0-9]+:[0-9]{2}/10:00 ]] || fail "el tiempo no tiene la forma transcurrido/total: $P"
+[[ -n "$QX" ]] || fail "no aparece el botón de secciones: $P"
+clear_logs
+tap "$QX" "$QY"
+wait_for "VYT_LIST open" 5 || fail "el botón no abrió la lista de secciones"
+sleep 0.6
+read -r HX HY <<<"$(xy ch2 "$(last_any 'VYT_POS mode=expanded')")"
+[[ -n "$HX" ]] || fail "no se ve la lista de secciones: $(last_any 'VYT_POS mode=expanded')"
+shot 06b-secciones
+clear_logs
+tap "$HX" "$HY"
+wait_for "FAKEYT seek_to=180000" 5 || fail "tocar 'Segunda parte' no llevó a 3:00 ($(last 'FAKEYT seek_to'))"
+sleep 1
+read_pos
+P=$(last_any "VYT_POS mode=expanded")
+[[ "$P" == *"lista=open"* ]] || fail "la lista se cerró al elegir una sección"
+clear_logs
+tap "$M5X" "$M5Y"
+wait_for "FAKEYT seek_to=" 5 || fail "−5 no retrocedió"
+S=$(last "FAKEYT seek_to=" | grep -oE '[0-9]+$')
+(( S >= 174000 && S <= 179000 )) || fail "−5 llevó a $S (esperado cerca de 175000)"
+clear_logs
+tap "$P10X" "$P10Y"
+wait_for "FAKEYT seek_to=" 5 || fail "+10 no adelantó"
+S2=$(last "FAKEYT seek_to=" | grep -oE '[0-9]+$')
+(( S2 >= S + 9000 && S2 <= S + 12000 )) || fail "+10 llevó a $S2 (desde $S)"
+ok "tiempo transcurrido/total, −5 y +10 funcionan, y elegir una sección lleva a su inicio sin cerrar la lista"
+
+echo "== 9e. La lista sigue abierta tras minimizar y volver; solo su botón la cierra"
+clear_logs
+read_pos
+tap "$NX" "$NY"
+wait_for "VYT_POS mode=bubble" 5 || fail "no se minimizó"
+read -r BX BY <<<"$(xy bubble "$(last 'VYT_POS mode=bubble')")"
+clear_logs
+tap "$BX" "$BY"
+wait_for "VYT_POS mode=expanded" 5 || fail "la burbuja no abrió los controles"
+sleep 0.4
+P=$(last_any "VYT_POS mode=expanded")
+[[ "$P" == *"lista=open"* ]] || fail "al volver de la burbuja la lista no estaba abierta: $P"
+[[ "$P" =~ section=(Primera|Segunda)_parte ]] || fail "no muestra el nombre de la sección actual: $P"
+read_pos
+clear_logs
+tap "$QX" "$QY"
+wait_for "VYT_LIST closed" 5 || fail "el botón no cerró la lista"
+ok "la lista se conserva al minimizar y se oculta solo con su botón"
 
 echo "== 10. X → tocar fuera cancela"
 clear_logs

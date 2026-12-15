@@ -10,8 +10,8 @@ android {
         applicationId 'com.luis.velyt'
         minSdk 24
         targetSdk 35
-        versionCode 8
-        versionName '1.7'
+        versionCode 9
+        versionName '1.8'
     }
 
     // Clave fija solo si existe como secreto en GitHub; si no, clave de prueba.
@@ -37,8 +37,20 @@ android {
         }
     }
 
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.all {
+            testLogging { showStandardStreams = true; events 'passed', 'failed'; exceptionFormat 'full' }
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'
 }
