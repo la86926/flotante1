@@ -58,14 +58,15 @@ class Overlay {
     // Filas nuevas: saltos de tiempo, tiempo + sección, y lista de secciones
     private LinearLayout row1, row3, chList;
     private ScrollViewLite chScroll;
-    private TextView timeText, sectionText, listBtn, skipM5, skipP10;
+    private TextView timeText, sectionText, skipM5, skipP10;
+    private ImageView listBtn;
     private ImageView startBtn, nextBtn;
     private ProgressLine progress;
     private final List<TextView> chRows = new ArrayList<>();
     boolean listOpen;
     private int chCurrent = -2;
-    private final TextView minus, label, plus, bubble, close, optNext, optReopen;
-    private final ImageView minimize, shotBtn, coverBtn;
+    private final TextView minus, label, plus, bubble, optNext, optReopen;
+    private final ImageView minimize, close, shotBtn, coverBtn;
     private float k = 1f; // en pantallas angostas los botones se achican para que quepan todos
     private final LinearLayout shotTimeBtn;
     private final TextView shotTimeLabel;
@@ -124,17 +125,13 @@ class Overlay {
         label.setContentDescription("Velocidad (tocar: volver a 1x)");
 
         minimize = new ImageView(s);
-        minimize.setImageResource(R.drawable.ic_min);
+        minimize.setImageResource(R.drawable.ic_minus); // − como en Windows, del mismo grosor que la X
         minimize.setScaleType(ImageView.ScaleType.CENTER);
-        minimize.setAlpha(0.85f);
         minimize.setContentDescription("Minimizar");
 
-        close = new TextView(s);
-        close.setText("×");
-        close.setTextColor(0xD9FFFFFF);
-        close.setTextSize(24);
-        close.setGravity(Gravity.CENTER);
-        close.setIncludeFontPadding(false);
+        close = new ImageView(s);
+        close.setImageResource(R.drawable.ic_close);
+        close.setScaleType(ImageView.ScaleType.CENTER);
         close.setContentDescription("Cerrar");
 
         // Foto del frame / Foto del frame con tiempo
@@ -239,11 +236,9 @@ class Overlay {
         sectionText.setPadding(dp(10), 0, dp(4), 0);
         sectionText.setOnTouchListener(new Drag(this::toggleList));
         row3.addView(sectionText, new LinearLayout.LayoutParams(0, dp(30 * k), 1f));
-        listBtn = new TextView(s);
-        listBtn.setTextColor(Color.WHITE);
-        listBtn.setTextSize(15);
-        listBtn.setGravity(Gravity.CENTER);
-        listBtn.setIncludeFontPadding(false);
+        listBtn = new ImageView(s);
+        listBtn.setImageResource(R.drawable.ic_min); // flecha: hacia abajo = desplegar, hacia arriba = ocultar
+        listBtn.setScaleType(ImageView.ScaleType.CENTER);
         listBtn.setBackground(round(0x26FFFFFF, dp(12)));
         listBtn.setContentDescription("Secciones del video");
         listBtn.setOnTouchListener(new Drag(this::toggleList));
@@ -402,7 +397,7 @@ class Overlay {
         }
         sectionText.setText(has ? "" : loading ? "…" : "");
         listBtn.setVisibility(has ? View.VISIBLE : View.GONE);
-        listBtn.setText(listOpen ? "⌃" : "☰");
+        listBtn.setRotation(listOpen ? 180f : 0f);
         chScroll.setVisibility(has && listOpen ? View.VISIBLE : View.GONE);
         if (shown) current.post(this::reclamp);
     }
@@ -443,7 +438,7 @@ class Overlay {
         if (chRows.isEmpty()) return;
         listOpen = !listOpen;
         prefs.edit().putBoolean("lista", listOpen).apply();
-        listBtn.setText(listOpen ? "⌃" : "☰");
+        listBtn.setRotation(listOpen ? 180f : 0f);
         chScroll.setVisibility(listOpen ? View.VISIBLE : View.GONE);
         D.i("VYT_LIST " + (listOpen ? "open" : "closed"));
         int c = chCurrent;
@@ -986,7 +981,7 @@ class Overlay {
                     return true;
                 }
                 case MotionEvent.ACTION_UP:
-                    v.setAlpha(v == minimize ? 0.85f : 1f);
+                    v.setAlpha(1f);
                     if (dragging) {
                         savePos();
                         D.i("VYT_MOVED x=" + lp.x + " y=" + lp.y);
@@ -996,7 +991,7 @@ class Overlay {
                     }
                     return true;
                 case MotionEvent.ACTION_CANCEL:
-                    v.setAlpha(v == minimize ? 0.85f : 1f);
+                    v.setAlpha(1f);
                     // Android cancela el toque del dedo si coincide con un toque que hace la app
                     // sobre YouTube: si fue un toque corto, igual cuenta.
                     if (!dragging && onTap != null && e.getEventTime() - e.getDownTime() < 400) {
