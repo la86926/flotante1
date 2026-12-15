@@ -1,0 +1,666 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+I/VYT     ( 2205): VYT_MARK_1
+I/VYT     ( 2219): VYT_SESSIONS ok
+I/VYT     ( 2219): VYT_READY
+I/VYT     ( 2219): VYT_FG youtube=true
+I/VYT     ( 2405): VYT_MARK_2
+I/FAKEYT  ( 2370): FAKEYT video=Video 1
+I/FAKEYT  ( 2370): FAKEYT player open
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=bubble
+I/VYT     ( 2219): VYT_CHAPTERS n=4 src=capitulos id=abcdefghijk | titulo=Video 1 canal=null dur=600000 mid=null busqueda=2 [zzzzzzzzzzz 180s 0.85 Video 1 (otro)] [abcdefghijk 600s 1.00 Video 1]
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=98,320
+I/VYT     ( 2442): VYT_MARK_3
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,315 label=67,315 plus=111,315 min=258,315 close=289,315 shot=151,315 shott=186,315 cover=220,315 m5=138,349 p10=185,349 start=16,349 next=292,349 prog=0.203 barL=15,376 barR=295,376 list=285,400 lista=closed time=2:01/10:00 section=Primera_parte
+I/VYT     ( 2472): VYT_MARK_4
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.25
+I/VYT     ( 2219): VYT_SESSION_SPEED no
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.0 max=4.0 goal=1.25
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,402][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.25 result=1.25 ok=true via=preset ms=1061
+I/VYT     ( 2520): VYT_MARK_5
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.00
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.25 max=4.0 goal=1.00
+I/FAKEYT  ( 2370): FAKEYT speed=1.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.00 result=1.00 ok=true via=preset ms=509
+I/VYT     ( 2577): VYT_MARK_6
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.0 max=4.0 goal=1.25
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.25 result=1.25 ok=true via=preset ms=529
+I/VYT     ( 2616): VYT_MARK_7
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.50
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.25 max=4.0 goal=1.50
+I/FAKEYT  ( 2370): FAKEYT speed=1.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.50 result=1.50 ok=true via=preset ms=544
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.75
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.5 max=4.0 goal=1.75
+I/FAKEYT  ( 2370): FAKEYT speed=1.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=2.00
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.75 result=1.75 ok=true via=barra ms=544
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.75 max=4.0 goal=2.00
+I/FAKEYT  ( 2370): FAKEYT speed=2.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=2.00 result=2.00 ok=true via=preset ms=494
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=2.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=2.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=2.0 max=4.0 goal=2.25
+I/FAKEYT  ( 2370): FAKEYT speed=2.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=2.50
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=2.25 result=2.25 ok=true via=barra ms=570
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=2.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=2.25 max=4.0 goal=2.50
+I/FAKEYT  ( 2370): FAKEYT speed=2.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=2.50 result=2.50 ok=true via=barra ms=494
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=2.75
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=2.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=2.5 max=4.0 goal=2.75
+I/FAKEYT  ( 2370): FAKEYT speed=2.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=2.75 result=2.75 ok=true via=barra ms=536
+I/VYT     ( 2723): VYT_MARK_8
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=3.00
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=2.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=2.75 max=4.0 goal=3.00
+I/FAKEYT  ( 2370): FAKEYT speed=3.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=3.00 result=3.00 ok=true via=barra ms=452
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=3.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=3.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=3.0 max=4.0 goal=3.25
+I/FAKEYT  ( 2370): FAKEYT speed=3.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=3.25 result=3.25 ok=true via=barra ms=515
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=3.50
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=3.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=3.25 max=4.0 goal=3.50
+I/FAKEYT  ( 2370): FAKEYT speed=3.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=3.75
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=3.50 result=3.50 ok=true via=barra ms=557
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=3.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=3.5 max=4.0 goal=3.75
+I/FAKEYT  ( 2370): FAKEYT speed=3.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=3.75 result=3.75 ok=true via=barra ms=495
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=4.00
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=3.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=3.75 max=4.0 goal=4.00
+I/FAKEYT  ( 2370): FAKEYT speed=4.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=4.00 result=4.00 ok=true via=barra ms=503
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2824): VYT_MARK_9
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=3.75
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=4.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=4.0 max=4.0 goal=3.75
+I/FAKEYT  ( 2370): FAKEYT speed=3.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=3.75 result=3.75 ok=true via=barra ms=486
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=3.50
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=3.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=3.75 max=4.0 goal=3.50
+I/FAKEYT  ( 2370): FAKEYT speed=3.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=3.50 result=3.50 ok=true via=barra ms=535
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=3.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=3.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=3.5 max=4.0 goal=3.25
+I/FAKEYT  ( 2370): FAKEYT speed=3.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=3.25 result=3.25 ok=true via=barra ms=537
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=3.00
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=3.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=3.25 max=4.0 goal=3.00
+I/FAKEYT  ( 2370): FAKEYT speed=3.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=3.00 result=3.00 ok=true via=barra ms=439
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=2.75
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=3.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=3.0 max=4.0 goal=2.75
+I/FAKEYT  ( 2370): FAKEYT speed=2.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=2.50
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=2.75 result=2.75 ok=true via=barra ms=553
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=2.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=2.75 max=4.0 goal=2.50
+I/FAKEYT  ( 2370): FAKEYT speed=2.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,402][320,640]
+I/VYT     ( 2219): VYT_APPLY target=2.50 result=2.50 ok=true via=barra ms=434
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=2.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=2.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=2.5 max=4.0 goal=2.25
+I/FAKEYT  ( 2370): FAKEYT speed=2.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=2.00
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=2.25 result=2.25 ok=true via=barra ms=561
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=2.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=2.25 max=4.0 goal=2.00
+I/FAKEYT  ( 2370): FAKEYT speed=2.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=2.00 result=2.00 ok=true via=preset ms=486
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.75
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=2.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=2.0 max=4.0 goal=1.75
+I/FAKEYT  ( 2370): FAKEYT speed=1.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.75 result=1.75 ok=true via=barra ms=499
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.50
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.75 max=4.0 goal=1.50
+I/FAKEYT  ( 2370): FAKEYT speed=1.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.50 result=1.50 ok=true via=preset ms=519
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.5 max=4.0 goal=1.25
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.00
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.25 result=1.25 ok=true via=preset ms=557
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.25 max=4.0 goal=1.00
+I/FAKEYT  ( 2370): FAKEYT speed=1.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.00 result=1.00 ok=true via=preset ms=486
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=0.75
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.0 max=4.0 goal=0.75
+I/FAKEYT  ( 2370): FAKEYT speed=0.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=0.75 result=0.75 ok=true via=barra ms=495
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=0.50
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=0.75
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=0.75 max=4.0 goal=0.50
+I/FAKEYT  ( 2370): FAKEYT speed=0.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=0.50 result=0.50 ok=true via=barra ms=518
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=0.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=0.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=0.5 max=4.0 goal=0.25
+I/FAKEYT  ( 2370): FAKEYT speed=0.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=0.25 result=0.25 ok=true via=barra ms=456
+I/VYT     ( 3044): VYT_MARK_10
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=0.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=0.25 max=4.0 goal=1.00
+I/FAKEYT  ( 2370): FAKEYT speed=1.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.00 result=1.00 ok=true via=preset ms=447
+I/VYT     ( 3081): VYT_MARK_11
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE bubble
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=bubble
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=282,320
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MOVED x=149 y=109
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=177,161
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,156 label=67,156 plus=111,156 min=258,156 close=289,156 shot=151,156 shott=186,156 cover=220,156 m5=138,190 p10=185,190 start=16,190 next=292,190 prog=0.264 barL=15,217 barR=295,217 list=285,241 lista=closed time=2:38/10:00 section=Primera_parte
+I/VYT     ( 3159): VYT_MARK_12
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE bubble
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=bubble
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=282,161
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE dock
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=dock
+I/VYT     ( 2219): VYT_POS mode=dock dock=308,161 side=right
+I/VYT     ( 3215): VYT_MARK_13
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MOVED x=296 y=232
+I/VYT     ( 2219): VYT_POS mode=dock dock=308,288 side=right
+I/VYT     ( 3247): VYT_MARK_14
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE bubble
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=bubble
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=284,288
+I/VYT     ( 3274): VYT_MARK_15
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE dock
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=dock
+I/VYT     ( 2219): VYT_POS mode=dock dock=12,288 side=left
+I/VYT     ( 3301): VYT_MARK_16
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE bubble
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=bubble
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=36,288
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.276 barL=15,344 barR=295,344 list=285,368 lista=closed time=2:45/10:00 section=Primera_parte
+I/VYT     ( 3348): VYT_MARK_17
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][320,204] at=64,87 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.0 max=4.0 goal=1.25
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[0,384][320,640]
+I/VYT     ( 2219): VYT_APPLY target=1.25 result=1.25 ok=true via=preset ms=555
+I/VYT     ( 3399): VYT_MARK_18
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STATE overlay=hidden
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_SHOT ok name=Video 1 2m49s.png size=320x177
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.283 barL=15,344 barR=295,344 list=285,368 lista=closed time=2:49/10:00 section=Primera_parte
+I/VYT     ( 3443): VYT_MARK_19
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STATE overlay=hidden
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_SHOT ok name=Video 1 2m52s (con tiempo).png size=320x177
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.287 barL=15,344 barR=295,344 list=285,368 lista=closed time=2:52/10:00 section=Primera_parte
+I/VYT     ( 3481): VYT_MARK_20
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_PORTADA ok name=Video 1 (portada).png size=320x180 src=sesion
+I/VYT     ( 3521): VYT_MARK_21
+I/VYT     ( 2219): VYT_FG youtube=false
+I/VYT     ( 2219): VYT_STATE overlay=hidden
+I/FAKEYT  ( 2370): FAKEYT video=Video 1
+I/VYT     ( 2219): VYT_FG youtube=true
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.200 barL=15,344 barR=295,344 list=285,368 lista=closed time=2:00/10:00 section=Primera_parte
+I/VYT     ( 3572): VYT_MARK_22
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_LIST open
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.203 barL=15,344 barR=295,344 list=285,368 lista=open ch2=155,471 time=2:01/10:00 section=Primera_parte
+I/VYT     ( 3600): VYT_MARK_23
+I/VYT     ( 2219): VYT_SEEK to=180000
+I/FAKEYT  ( 2370): FAKEYT seek_to=180000
+I/VYT     ( 3632): VYT_MARK_24
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_SEEK to=177033
+I/FAKEYT  ( 2370): FAKEYT seek_to=177033
+I/VYT     ( 3656): VYT_MARK_25
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_SEEK to=187656
+I/FAKEYT  ( 2370): FAKEYT seek_to=187656
+I/VYT     ( 3680): VYT_MARK_26
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE bubble
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=bubble
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=282,288
+I/VYT     ( 3710): VYT_MARK_27
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.315 barL=15,344 barR=295,344 list=285,368 lista=open ch2=155,471 time=3:09/10:00 section=Segunda_parte
+I/VYT     ( 3740): VYT_MARK_28
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_LIST closed
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.318 barL=15,344 barR=295,344 list=285,368 lista=closed time=3:10/10:00 section=Segunda_parte
+I/VYT     ( 3763): VYT_MARK_29
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_SEEK to=0
+I/FAKEYT  ( 2370): FAKEYT seek_to=0
+I/VYT     ( 3790): VYT_MARK_30
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_NEXT ok
+I/FAKEYT  ( 2370): FAKEYT skip_next
+I/VYT     ( 3814): VYT_MARK_31
+I/VYT     ( 2219): VYT_SCRUB preview=1:00/10:00
+I/VYT     ( 2219): VYT_SCRUB preview=2:01/10:00
+I/VYT     ( 2219): VYT_SCRUB preview=3:05/10:00
+I/VYT     ( 2219): VYT_SCRUB preview=4:09/10:00
+I/VYT     ( 2219): VYT_SCRUB preview=5:13/10:00
+I/VYT     ( 2219): VYT_SCRUB preview=6:17/10:00
+I/VYT     ( 2219): VYT_SCRUB preview=7:00/10:00
+I/VYT     ( 2219): VYT_SEEK to=420000
+I/FAKEYT  ( 2370): FAKEYT seek_to=420000
+I/VYT     ( 3859): VYT_MARK_32
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE close
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=close
+I/VYT     ( 2219): VYT_POS mode=close next=211,316 reopen=211,367
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.703 barL=15,344 barR=295,344 list=285,368 lista=closed time=7:01/10:00 section=Cierre
+I/VYT     ( 3917): VYT_MARK_33
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE close
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=close
+I/VYT     ( 2219): VYT_POS mode=close next=219,316 reopen=219,367
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_DISMISS video
+I/VYT     ( 2219): VYT_NOTIF on
+I/VYT     ( 2219): VYT_STATE overlay=hidden
+I/VYT     ( 3970): VYT_MARK_34
+I/FAKEYT  ( 2370): FAKEYT newvideo speed=1.00
+I/VYT     ( 2219): VYT_RESTORE otro_video
+I/FAKEYT  ( 2370): FAKEYT video=Video
+I/VYT     ( 2219): VYT_NEWVIDEO speed=1.00
+I/VYT     ( 2219): VYT_NOTIF off
+I/VYT     ( 2219): VYT_MODE bubble
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=bubble
+I/VYT     ( 2219): VYT_CHAPTERS n=4 src=capitulos id=abcdefghijk | titulo=Video canal=null dur=600000 mid=null busqueda=2 [zzzzzzzzzzz 180s 0.85 Video 1 (otro)] [abcdefghijk 600s 0.85 Video 1]
+I/VYT     ( 3998): VYT_MARK_35
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=282,288
+I/VYT     ( 4006): VYT_MARK_36
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.201 barL=15,344 barR=295,344 list=285,368 lista=closed time=2:01/10:00 section=Primera_parte
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE close
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=close
+I/VYT     ( 2219): VYT_POS mode=close next=219,316 reopen=219,367
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_DISMISS video
+I/VYT     ( 2219): VYT_NOTIF on
+I/VYT     ( 2219): VYT_STATE overlay=hidden
+I/VYT     ( 4081): VYT_MARK_37
+I/VYT     ( 2219): VYT_RESTORE notificacion
+I/VYT     ( 2219): VYT_NOTIF off
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 4100): VYT_MARK_38
+I/VYT     ( 2219): VYT_POS mode=expanded minus=23,283 label=67,283 plus=111,283 min=258,283 close=289,283 shot=151,283 shott=186,283 cover=220,283 m5=138,317 p10=185,317 start=16,317 next=292,317 prog=0.207 barL=15,344 barR=295,344 list=285,368 lista=closed time=2:04/10:00 section=Primera_parte
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE close
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=close
+I/VYT     ( 2219): VYT_POS mode=close next=219,316 reopen=219,367
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_DISMISS reabrir
+I/VYT     ( 2219): VYT_NOTIF on
+I/VYT     ( 2219): VYT_STATE overlay=hidden
+I/FAKEYT  ( 2370): FAKEYT video=Video
+I/VYT     ( 4163): VYT_MARK_39
+I/VYT     ( 2219): VYT_FG youtube=false
+I/VYT     ( 2219): VYT_RESTORE reabrir
+I/VYT     ( 2219): VYT_NOTIF off
+I/FAKEYT  ( 2370): FAKEYT newvideo speed=1.00
+I/VYT     ( 2219): VYT_NEWVIDEO speed=1.00
+I/FAKEYT  ( 2370): FAKEYT video=Video 1
+I/VYT     ( 2219): VYT_FG youtube=true
+I/VYT     ( 2219): VYT_MODE bubble
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=bubble
+I/VYT     ( 2219): VYT_CHAPTERS n=4 src=capitulos id=abcdefghijk | titulo=Video 1 canal=null dur=600000 mid=null busqueda=2 [zzzzzzzzzzz 180s 0.85 Video 1 (otro)] [abcdefghijk 600s 1.00 Video 1]
+I/VYT     ( 4227): VYT_MARK_40
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=282,288
+I/FAKEYT  ( 2370): FAKEYT rotated
+I/VYT     ( 2219): VYT_ROTATED 640x320
+I/VYT     ( 2219): VYT_POS mode=bubble bubble=564,156
+I/VYT     ( 4256): VYT_MARK_41
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_MODE expanded
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 2219): VYT_POS mode=expanded minus=305,151 label=349,151 plus=393,151 min=540,151 close=571,151 shot=433,151 shott=468,151 cover=502,151 m5=420,185 p10=467,185 start=298,185 next=574,185 prog=0.206 barL=297,212 barR=577,212 list=567,236 lista=closed time=2:03/10:00 section=Primera_parte
+I/VYT     ( 4291): VYT_MARK_42
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.25
+I/VYT     ( 2219): VYT_TAP player=[0,24][640,320] at=128,127 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.00
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.0 max=4.0 goal=1.25
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[16,80][624,304]
+I/VYT     ( 2219): VYT_APPLY target=1.25 result=1.25 ok=true via=preset ms=521
+I/VYT     ( 4329): VYT_MARK_43
+I/VYT     ( 2219): VYT_TOUCH d
+I/VYT     ( 2219): VYT_STEP target=1.50
+I/VYT     ( 2219): VYT_TAP player=[0,24][640,320] at=128,127 cover=- ok=true
+I/FAKEYT  ( 2370): FAKEYT tap player controls_before=8
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/FAKEYT  ( 2370): FAKEYT dialogs=2
+I/FAKEYT  ( 2370): FAKEYT speed=1.25
+I/FAKEYT  ( 2370): FAKEYT dialogs=1
+I/VYT     ( 2219): VYT_PANEL cur=1.25 max=4.0 goal=1.50
+I/FAKEYT  ( 2370): FAKEYT speed=1.50
+I/FAKEYT  ( 2370): FAKEYT dialogs=0
+I/VYT     ( 2219): VYT_LEARN rect=[16,80][624,304]
+I/VYT     ( 2219): VYT_APPLY target=1.50 result=1.50 ok=true via=preset ms=549
+I/FAKEYT  ( 2370): FAKEYT rotated
+I/VYT     ( 2219): VYT_ROTATED 320x640
+I/VYT     ( 2219): VYT_POS mode=expanded minus=33,319 label=77,319 plus=121,319 min=268,319 close=299,319 shot=161,319 shott=196,319 cover=230,319 m5=148,353 p10=195,353 start=26,353 next=302,353 prog=0.215 barL=25,380 barR=305,380 list=295,404 lista=closed time=2:08/10:00 section=Primera_parte
+I/VYT     ( 4377): VYT_MARK_44
+I/VYT     ( 2219): VYT_FG youtube=false
+I/VYT     ( 2219): VYT_STATE overlay=hidden
+I/VYT     ( 4411): VYT_MARK_45
+I/FAKEYT  ( 2370): FAKEYT video=Video 1
+I/VYT     ( 2219): VYT_FG youtube=true
+I/VYT     ( 2219): VYT_STATE overlay=shown mode=expanded
+I/VYT     ( 4432): VYT_MARK_46
+I/VYT     ( 2219): VYT_POS mode=expanded minus=33,319 label=77,319 plus=121,319 min=268,319 close=299,319 shot=161,319 shott=196,319 cover=230,319 m5=148,353 p10=195,353 start=26,353 next=302,353 prog=0.200 barL=25,380 barR=305,380 list=295,404 lista=closed time=2:00/10:00 section=Primera_parte
+I/FAKEYT  ( 2370): FAKEYT player closed
+I/VYT     ( 2219): VYT_STATE overlay=hidden
