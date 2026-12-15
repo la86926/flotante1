@@ -439,15 +439,52 @@ class Overlay {
         listOpen = !listOpen;
         prefs.edit().putBoolean("lista", listOpen).apply();
         listBtn.setImageResource(listOpen ? R.drawable.ic_chev_up : R.drawable.ic_min);
-        chScroll.setVisibility(listOpen ? View.VISIBLE : View.GONE);
         D.i("VYT_LIST " + (listOpen ? "open" : "closed"));
         int c = chCurrent;
         chCurrent = -2;
         setCurrentChapter(c, null);
-        if (shown) {
-            current.post(this::reclamp);
-            current.postDelayed(this::logPos, 250);
+        blind(listOpen);
+        if (shown) current.postDelayed(this::logPos, 380);
+    }
+
+    private android.animation.ValueAnimator blindAnim;
+
+    /** Abre o recoge la lista como una persiana: la altura cambia suavemente, con un leve desvanecido. */
+    private void blind(boolean open) {
+        if (blindAnim != null) blindAnim.cancel();
+        final ViewGroup.LayoutParams lpS = chScroll.getLayoutParams();
+        int from = chScroll.getVisibility() == View.VISIBLE ? chScroll.getHeight() : 0;
+        int to = 0;
+        if (open) {
+            int w = chScroll.getWidth() > 0 ? chScroll.getWidth() : panel.getWidth() - panel.getPaddingLeft() - panel.getPaddingRight();
+            chScroll.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, w), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            to = chScroll.getMeasuredHeight();
+            chScroll.setVisibility(View.VISIBLE);
         }
+        final int a0 = from, a1 = to;
+        blindAnim = android.animation.ValueAnimator.ofFloat(0f, 1f);
+        blindAnim.setDuration(220);
+        blindAnim.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
+        blindAnim.addUpdateListener(an -> {
+            float t = (float) an.getAnimatedValue();
+            lpS.height = Math.round(a0 + (a1 - a0) * t);
+            chScroll.setAlpha(open ? 0.35f + 0.65f * t : 1f - 0.65f * t);
+            chScroll.setLayoutParams(lpS);
+        });
+        blindAnim.addListener(new android.animation.AnimatorListenerAdapter() {
+            boolean cancelled;
+            @Override public void onAnimationCancel(android.animation.Animator x) { cancelled = true; }
+            @Override public void onAnimationEnd(android.animation.Animator x) {
+                if (cancelled) return;
+                lpS.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                chScroll.setAlpha(1f);
+                if (!open) chScroll.setVisibility(View.GONE);
+                chScroll.setLayoutParams(lpS);
+                if (shown) current.post(Overlay.this::reclamp);
+            }
+        });
+        blindAnim.start();
     }
 
     void setProgress(float f) { progress.set(f); }
