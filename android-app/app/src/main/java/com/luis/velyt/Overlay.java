@@ -397,7 +397,7 @@ class Overlay {
         }
         sectionText.setText(has ? "" : loading ? "…" : "");
         listBtn.setVisibility(has ? View.VISIBLE : View.GONE);
-        listBtn.setRotation(listOpen ? 180f : 0f);
+        listBtn.setImageResource(listOpen ? R.drawable.ic_chev_up : R.drawable.ic_min);
         chScroll.setVisibility(has && listOpen ? View.VISIBLE : View.GONE);
         if (shown) current.post(this::reclamp);
     }
@@ -438,7 +438,7 @@ class Overlay {
         if (chRows.isEmpty()) return;
         listOpen = !listOpen;
         prefs.edit().putBoolean("lista", listOpen).apply();
-        listBtn.setRotation(listOpen ? 180f : 0f);
+        listBtn.setImageResource(listOpen ? R.drawable.ic_chev_up : R.drawable.ic_min);
         chScroll.setVisibility(listOpen ? View.VISIBLE : View.GONE);
         D.i("VYT_LIST " + (listOpen ? "open" : "closed"));
         int c = chCurrent;
