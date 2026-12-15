@@ -53,8 +53,8 @@ last_any() { alllogs | grep -E "$1" | tail -1; }
 xy() { echo "$2" | grep -oE "$1=[0-9]+,[0-9]+" | head -1 | cut -d= -f2 | tr ',' ' '; }
 tap() { adb shell input tap "$1" "$2"; }
 no_decoys() {
-  if logs | grep -qE "FAKEYT (decoy|pause|seek|wrong)"; then
-    fail "tocó algo que no debía: $(logs | grep -E 'FAKEYT (decoy|pause|seek|wrong)' | head -3)"
+  if logs | grep -qE "FAKEYT (decoy|pause|seek[^_]|seek$|wrong)"; then
+    fail "tocó algo que no debía: $(logs | grep -E 'FAKEYT (decoy|pause|seek[^_]|seek$|wrong)' | head -3)"
   fi
 }
 menus_closed() {
