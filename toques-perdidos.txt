@@ -1,0 +1,183 @@
+--- esperado 2.75, va en 2.50
+12-15 15:04:34.059 I/InputDispatcher(  626):     443: channelName='41171c4 com.android.systemui.wallpapers.ImageWallpaper', status=NORMAL, monitor=false, responsive=true
+12-15 15:04:34.059 I/InputDispatcher(  626):     591: channelName='recents_animation_input_consumer', status=NORMAL, monitor=false, responsive=true
+12-15 15:04:34.059 I/InputDispatcher(  626):     519: channelName='b616c9f ScreenDecorOverlayBottom', status=NORMAL, monitor=false, responsive=true
+12-15 15:04:34.059 I/InputDispatcher(  626):     589: channelName='3006d38 Taskbar', status=NORMAL, monitor=false, responsive=true
+12-15 15:04:34.059 I/InputDispatcher(  626):     176: channelName='PointerEventDispatcher0', status=NORMAL, monitor=true, responsive=true
+12-15 15:04:34.059 I/InputDispatcher(  626):   RecentQueue: length=10
+12-15 15:04:34.059 I/InputDispatcher(  626):     FocusEvent(hasFocus=false), age=1741ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     FocusEvent(hasFocus=true), age=1721ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     KeyEvent(deviceId=-1, eventTime=57133000000, source=KEYBOARD, displayId=-1, action=DOWN, flags=0x00000008, keyCode=BACK(4), scanCode=0, metaState=0x00000000, repeatCount=0), policyFlags=0x6b000000, age=1550ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     KeyEvent(deviceId=-1, eventTime=57134000000, source=KEYBOARD, displayId=-1, action=UP, flags=0x00000008, keyCode=BACK(4), scanCode=0, metaState=0x00000000, repeatCount=0), policyFlags=0x6b000000, age=1549ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     FocusEvent(hasFocus=false), age=1543ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     FocusEvent(hasFocus=true), age=1506ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     MotionEvent(deviceId=-1, eventTime=58474000000, source=TOUCHSCREEN, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (111.0, 291.0)]), policyFlags=0x6b000000, age=209ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     MotionEvent(deviceId=-1, eventTime=58474000000, source=TOUCHSCREEN, displayId=0, action=UP, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (111.0, 291.0)]), policyFlags=0x6b000000, age=209ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     MotionEvent(deviceId=-1, eventTime=58632000000, source=TOUCHSCREEN, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000800, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (64.0, 63.0)]), policyFlags=0x47020000, age=51ms
+12-15 15:04:34.059 I/InputDispatcher(  626):     MotionEvent(deviceId=-1, eventTime=58646000000, source=TOUCHSCREEN, displayId=0, action=UP, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (111.0, 291.0)]), policyFlags=0x6b000000, age=37ms
+12-15 15:04:34.059 I/InputDispatcher(  626):   PendingEvent: <none>
+12-15 15:04:34.060 I/InputDispatcher(  626):   InboundQueue: <empty>
+12-15 15:04:34.060 I/InputDispatcher(  626):   CommandQueue: <empty>
+12-15 15:04:34.060 I/InputDispatcher(  626):   TouchModePerDisplay:
+12-15 15:04:34.060 I/InputDispatcher(  626):     Display: 0 TouchMode: 1
+12-15 15:04:34.060 I/InputDispatcher(  626):   Configuration:
+12-15 15:04:34.060 I/InputDispatcher(  626):     KeyRepeatDelay: 50ms
+12-15 15:04:34.060 I/InputDispatcher(  626):     KeyRepeatTimeout: 400ms
+12-15 15:04:34.060 I/InputDispatcher(  626):     LatencyTracker:
+12-15 15:04:34.060 I/InputDispatcher(  626):       mTimelines.size() = 0
+12-15 15:04:34.060 I/InputDispatcher(  626):       mEventTimes.size() = 0
+12-15 15:04:34.060 I/InputDispatcher(  626):     LatencyAggregatorWithHistograms:
+12-15 15:04:34.060 I/InputDispatcher(  626):      Histograms:
+12-15 15:04:34.060 I/InputDispatcher(  626):       mLastSlowEventTime=0
+12-15 15:04:34.060 I/InputDispatcher(  626):       mNumEventsSinceLastSlowEventReport = 0
+12-15 15:04:34.060 I/InputDispatcher(  626):       mNumSkippedSlowEvents = 0
+12-15 15:04:34.060 I/InputDispatcher(  626):   InputTracer: Enabled
+12-15 15:04:34.060 E/InputDispatcher(  626): Inconsistent event: MotionEvent { action=UP, id[0]=0, x[0]=64, y[0]=63, toolType[0]=UNKNOWN, eventTime=58682000000, downTime=58632000000, deviceId=-1, source=TOUCHSCREEN, displayId=0, eventId=0xf4a40b25}, reason: Injection on 0 Received ACTION_UP but no pointers are currently down for device DeviceId(-1)
+12-15 15:04:34.166 I/FAKEYT  ( 2441): FAKEYT dialogs=1
+12-15 15:04:34.205 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:34.205 I/VYT     ( 1961): VYT_STEP target=1.75
+12-15 15:04:34.265 I/FAKEYT  ( 2441): FAKEYT dialogs=2
+12-15 15:04:34.269 I/FAKEYT  ( 2441): FAKEYT speed=1.25
+12-15 15:04:34.269 I/FAKEYT  ( 2441): FAKEYT dialogs=1
+12-15 15:04:34.375 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:34.376 I/VYT     ( 1961): VYT_STEP target=2.00
+12-15 15:04:34.416 I/VYT     ( 1961): VYT_PANEL cur=1.25 max=4.0 goal=1.50
+12-15 15:04:34.418 I/FAKEYT  ( 2441): FAKEYT speed=1.50
+12-15 15:04:34.483 I/VYT     ( 1961): VYT_RETARGET 2.0
+12-15 15:04:34.544 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:34.544 I/VYT     ( 1961): VYT_STEP target=2.25
+12-15 15:04:34.568 I/VYT     ( 1961): VYT_PANEL cur=1.5 max=4.0 goal=2.00
+12-15 15:04:34.570 I/FAKEYT  ( 2441): FAKEYT speed=2.00
+12-15 15:04:34.698 I/VYT     ( 1961): VYT_RETARGET 2.25
+12-15 15:04:34.712 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:34.712 I/VYT     ( 1961): VYT_STEP target=2.50
+12-15 15:04:34.783 I/VYT     ( 1961): VYT_PANEL cur=2.0 max=4.0 goal=2.25
+12-15 15:04:34.786 I/FAKEYT  ( 2441): FAKEYT speed=2.25
+12-15 15:04:34.911 I/VYT     ( 1961): VYT_RETARGET 2.5
+12-15 15:04:34.997 I/VYT     ( 1961): VYT_PANEL cur=2.25 max=4.0 goal=2.50
+12-15 15:04:35.002 I/FAKEYT  ( 2441): FAKEYT speed=2.50
+12-15 15:04:35.132 I/FAKEYT  ( 2441): FAKEYT dialogs=0
+12-15 15:04:35.205 I/VYT     ( 1961): VYT_LEARN rect=[0,336][320,592]
+12-15 15:04:35.206 I/VYT     ( 1961): VYT_APPLY target=2.50 result=2.50 ok=true via=barra ms=1205
+--- esperado 0.25, va en 0.75
+12-15 15:04:42.023 I/InputDispatcher(  626):   PendingEvent: <none>
+12-15 15:04:42.023 I/InputDispatcher(  626):   InboundQueue: <empty>
+12-15 15:04:42.023 I/InputDispatcher(  626):   CommandQueue: <empty>
+12-15 15:04:42.023 I/InputDispatcher(  626):   TouchModePerDisplay:
+12-15 15:04:42.023 I/InputDispatcher(  626):     Display: 0 TouchMode: 1
+12-15 15:04:42.023 I/InputDispatcher(  626):   Configuration:
+12-15 15:04:42.023 I/InputDispatcher(  626):     KeyRepeatDelay: 50ms
+12-15 15:04:42.023 I/InputDispatcher(  626):     KeyRepeatTimeout: 400ms
+12-15 15:04:42.023 I/InputDispatcher(  626):     LatencyTracker:
+12-15 15:04:42.023 I/InputDispatcher(  626):       mTimelines.size() = 0
+12-15 15:04:42.023 I/InputDispatcher(  626):       mEventTimes.size() = 0
+12-15 15:04:42.023 I/InputDispatcher(  626):     LatencyAggregatorWithHistograms:
+12-15 15:04:42.023 I/InputDispatcher(  626):      Histograms:
+12-15 15:04:42.023 I/InputDispatcher(  626):       mLastSlowEventTime=0
+12-15 15:04:42.023 I/InputDispatcher(  626):       mNumEventsSinceLastSlowEventReport = 0
+12-15 15:04:42.023 I/InputDispatcher(  626):       mNumSkippedSlowEvents = 0
+12-15 15:04:42.023 I/InputDispatcher(  626):   InputTracer: Enabled
+12-15 15:04:42.023 E/InputDispatcher(  626): Inconsistent event: MotionEvent { action=UP, id[0]=0, x[0]=64, y[0]=73, toolType[0]=UNKNOWN, eventTime=66646000000, downTime=66596000000, deviceId=-1, source=TOUCHSCREEN, displayId=0, eventId=0xed67201a}, reason: Injection on 0 Received ACTION_UP but no pointers are currently down for device DeviceId(-1)
+12-15 15:04:42.171 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.172 I/VYT     ( 1961): VYT_STEP target=3.25
+12-15 15:04:42.340 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.341 I/VYT     ( 1961): VYT_STEP target=3.00
+12-15 15:04:42.509 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.509 I/VYT     ( 1961): VYT_STEP target=2.75
+12-15 15:04:42.683 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.683 I/VYT     ( 1961): VYT_STEP target=2.50
+12-15 15:04:42.851 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.852 I/VYT     ( 1961): VYT_STEP target=2.25
+12-15 15:04:43.022 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.022 I/VYT     ( 1961): VYT_STEP target=2.00
+12-15 15:04:43.082 I/VYT     ( 1961): VYT_TAP player=[0,0][320,180] at=64,63 cover=- ok=true
+12-15 15:04:43.134 I/FAKEYT  ( 2441): FAKEYT tap player controls_before=8
+12-15 15:04:43.200 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.200 I/VYT     ( 1961): VYT_STEP target=1.75
+12-15 15:04:43.303 I/FAKEYT  ( 2441): FAKEYT dialogs=1
+12-15 15:04:43.377 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.377 I/VYT     ( 1961): VYT_STEP target=1.50
+12-15 15:04:43.396 I/FAKEYT  ( 2441): FAKEYT dialogs=2
+12-15 15:04:43.402 I/FAKEYT  ( 2441): FAKEYT speed=4.00
+12-15 15:04:43.403 I/FAKEYT  ( 2441): FAKEYT dialogs=1
+12-15 15:04:43.461 I/VYT     ( 1961): VYT_PANEL cur=4.0 max=4.0 goal=3.50
+12-15 15:04:43.488 I/FAKEYT  ( 2441): FAKEYT speed=3.50
+12-15 15:04:43.548 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.556 I/VYT     ( 1961): VYT_RETARGET 1.5
+12-15 15:04:43.556 I/VYT     ( 1961): VYT_STEP target=1.25
+12-15 15:04:43.640 I/VYT     ( 1961): VYT_PANEL cur=3.5 max=4.0 goal=1.50
+12-15 15:04:43.642 I/FAKEYT  ( 2441): FAKEYT speed=1.50
+12-15 15:04:43.725 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.725 I/VYT     ( 1961): VYT_STEP target=1.00
+12-15 15:04:43.769 I/VYT     ( 1961): VYT_RETARGET 1.0
+12-15 15:04:43.852 I/VYT     ( 1961): VYT_PANEL cur=1.5 max=4.0 goal=1.00
+12-15 15:04:43.854 I/FAKEYT  ( 2441): FAKEYT speed=1.00
+12-15 15:04:43.896 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.897 I/VYT     ( 1961): VYT_STEP target=0.75
+12-15 15:04:43.981 I/VYT     ( 1961): VYT_RETARGET 0.75
+12-15 15:04:44.064 I/VYT     ( 1961): VYT_PANEL cur=1.0 max=4.0 goal=0.75
+12-15 15:04:44.067 I/FAKEYT  ( 2441): FAKEYT speed=0.75
+12-15 15:04:44.200 I/FAKEYT  ( 2441): FAKEYT dialogs=0
+12-15 15:04:44.273 I/VYT     ( 1961): VYT_LEARN rect=[0,336][320,592]
+12-15 15:04:44.273 I/VYT     ( 1961): VYT_APPLY target=0.75 result=0.75 ok=true via=barra ms=2345
+--- esperado 0.25, va en 0.50
+12-15 15:04:42.023 I/InputDispatcher(  626):       mLastSlowEventTime=0
+12-15 15:04:42.023 I/InputDispatcher(  626):       mNumEventsSinceLastSlowEventReport = 0
+12-15 15:04:42.023 I/InputDispatcher(  626):       mNumSkippedSlowEvents = 0
+12-15 15:04:42.023 I/InputDispatcher(  626):   InputTracer: Enabled
+12-15 15:04:42.023 E/InputDispatcher(  626): Inconsistent event: MotionEvent { action=UP, id[0]=0, x[0]=64, y[0]=73, toolType[0]=UNKNOWN, eventTime=66646000000, downTime=66596000000, deviceId=-1, source=TOUCHSCREEN, displayId=0, eventId=0xed67201a}, reason: Injection on 0 Received ACTION_UP but no pointers are currently down for device DeviceId(-1)
+12-15 15:04:42.171 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.172 I/VYT     ( 1961): VYT_STEP target=3.25
+12-15 15:04:42.340 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.341 I/VYT     ( 1961): VYT_STEP target=3.00
+12-15 15:04:42.509 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.509 I/VYT     ( 1961): VYT_STEP target=2.75
+12-15 15:04:42.683 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.683 I/VYT     ( 1961): VYT_STEP target=2.50
+12-15 15:04:42.851 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:42.852 I/VYT     ( 1961): VYT_STEP target=2.25
+12-15 15:04:43.022 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.022 I/VYT     ( 1961): VYT_STEP target=2.00
+12-15 15:04:43.082 I/VYT     ( 1961): VYT_TAP player=[0,0][320,180] at=64,63 cover=- ok=true
+12-15 15:04:43.134 I/FAKEYT  ( 2441): FAKEYT tap player controls_before=8
+12-15 15:04:43.200 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.200 I/VYT     ( 1961): VYT_STEP target=1.75
+12-15 15:04:43.303 I/FAKEYT  ( 2441): FAKEYT dialogs=1
+12-15 15:04:43.377 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.377 I/VYT     ( 1961): VYT_STEP target=1.50
+12-15 15:04:43.396 I/FAKEYT  ( 2441): FAKEYT dialogs=2
+12-15 15:04:43.402 I/FAKEYT  ( 2441): FAKEYT speed=4.00
+12-15 15:04:43.403 I/FAKEYT  ( 2441): FAKEYT dialogs=1
+12-15 15:04:43.461 I/VYT     ( 1961): VYT_PANEL cur=4.0 max=4.0 goal=3.50
+12-15 15:04:43.488 I/FAKEYT  ( 2441): FAKEYT speed=3.50
+12-15 15:04:43.548 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.556 I/VYT     ( 1961): VYT_RETARGET 1.5
+12-15 15:04:43.556 I/VYT     ( 1961): VYT_STEP target=1.25
+12-15 15:04:43.640 I/VYT     ( 1961): VYT_PANEL cur=3.5 max=4.0 goal=1.50
+12-15 15:04:43.642 I/FAKEYT  ( 2441): FAKEYT speed=1.50
+12-15 15:04:43.725 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.725 I/VYT     ( 1961): VYT_STEP target=1.00
+12-15 15:04:43.769 I/VYT     ( 1961): VYT_RETARGET 1.0
+12-15 15:04:43.852 I/VYT     ( 1961): VYT_PANEL cur=1.5 max=4.0 goal=1.00
+12-15 15:04:43.854 I/FAKEYT  ( 2441): FAKEYT speed=1.00
+12-15 15:04:43.896 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:43.897 I/VYT     ( 1961): VYT_STEP target=0.75
+12-15 15:04:43.981 I/VYT     ( 1961): VYT_RETARGET 0.75
+12-15 15:04:44.064 I/VYT     ( 1961): VYT_PANEL cur=1.0 max=4.0 goal=0.75
+12-15 15:04:44.067 I/FAKEYT  ( 2441): FAKEYT speed=0.75
+12-15 15:04:44.200 I/FAKEYT  ( 2441): FAKEYT dialogs=0
+12-15 15:04:44.273 I/VYT     ( 1961): VYT_LEARN rect=[0,336][320,592]
+12-15 15:04:44.273 I/VYT     ( 1961): VYT_APPLY target=0.75 result=0.75 ok=true via=barra ms=2345
+12-15 15:04:45.115 I/VYT     ( 1961): VYT_TOUCH d
+12-15 15:04:45.116 I/VYT     ( 1961): VYT_STEP target=0.50
+12-15 15:04:45.274 I/VYT     ( 1961): VYT_TAP player=[0,0][320,180] at=64,63 cover=- ok=true
+12-15 15:04:45.325 I/FAKEYT  ( 2441): FAKEYT tap player controls_before=8
+12-15 15:04:45.496 I/FAKEYT  ( 2441): FAKEYT dialogs=1
+12-15 15:04:45.584 I/FAKEYT  ( 2441): FAKEYT dialogs=2
+12-15 15:04:45.588 I/FAKEYT  ( 2441): FAKEYT speed=0.75
+12-15 15:04:45.588 I/FAKEYT  ( 2441): FAKEYT dialogs=1
+12-15 15:04:45.735 I/VYT     ( 1961): VYT_PANEL cur=0.75 max=4.0 goal=0.50
+12-15 15:04:45.740 I/FAKEYT  ( 2441): FAKEYT speed=0.50
+12-15 15:04:45.811 I/FAKEYT  ( 2441): FAKEYT dialogs=0
+12-15 15:04:45.879 I/VYT     ( 1961): VYT_LEARN rect=[0,336][320,592]
+12-15 15:04:45.880 I/VYT     ( 1961): VYT_APPLY target=0.50 result=0.50 ok=true via=barra ms=614
