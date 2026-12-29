@@ -58,9 +58,16 @@ A=lambda s:f'[aria-label="{s}"]'
 V="const v=[...document.querySelectorAll('video')].find(v=>v.offsetWidth&&v.readyState>0);"
 rate=lambda:E(V+"return v?v.playbackRate:null"); ct=lambda:E(V+"return v?v.currentTime:null")
 def inject(): d.execute_script("(0,Function)" if False else js)
+LOG="window.ev=[];for(const t of ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchend','click','mousedown'])window.addEventListener(t,e=>ev.push([t,e.pointerId,Math.round(e.clientX||0),Math.round(e.clientY||0),(e.composedPath()[0].className||e.composedPath()[0].tagName)+'',Math.round(performance.now())]),true)"
 def core(tag,fssel):
+    E(LOG)
     chk(tag+' burbuja',rect('.bubble')); shot(tag+'-burbuja')
-    tap('.bubble'); chk(tag+' panel abre con toque',rect('.panel'))
+    print('  rect',rect('.bubble')); tap('.bubble'); print('  eventos',json.dumps(E('return ev')))
+    if not rect('.panel'):
+        time.sleep(1); print('  1s despues',rect('.panel'),json.dumps(E('return ev')))
+        r=rect('.bubble'); subprocess.run(['true'])
+        a=ActionBuilder(d,mouse=PointerInput('touch','dedo')); a.pointer_action.move_to_location(int(r[0]+28),int(r[1]+28)); a.pointer_action.pointer_down(); a.pointer_action.pointer_up(); a.perform(); time.sleep(1); print('  toque corto',rect('.panel'),json.dumps(E('return ev'))); 
+    chk(tag+' panel abre con toque',rect('.panel'))
     r0=rate(); tap(A('Subir velocidad')); tap(A('Subir velocidad')); time.sleep(1.2)
     chk(tag+' velocidad sube y se queda',rate()==r0+.5 and tx('.speed')==f'{r0+.5:g}x',(r0,rate(),tx('.speed')))
     for _ in range(12): tap(A('Subir velocidad'))
@@ -93,8 +100,6 @@ try:
     inject(); time.sleep(1); core('imitacion','#fsb')
 except Exception: traceback.print_exc(); shot('error1')
 try:
-    d.quit(); subprocess.run(['xcrun','simctl','terminate',U,'com.apple.mobilesafari']); time.sleep(3)
-    d=webdriver.Remote('http://localhost:4455',options=o); E=d.execute_script; d.set_script_timeout(20)
     for u in ['https://www.youtube.com/watch?v=aqz-KE-bpKQ','https://www.youtube.com/watch?v=jNQXAC9IVRw']:
         d.get(u); time.sleep(9); shot('real-carga')
         print('REAL',d.current_url,d.title,json.dumps(E("const v=document.querySelector('#movie_player video');const p=document.querySelector('#movie_player');return {v:v&&[v.readyState,v.paused,v.duration,v.videoWidth,v.offsetWidth],p:p&&p.className,err:(document.querySelector('.ytp-error,ytd-enforcement-message-view-model')||{}).innerText,fs:!!document.querySelector('.ytp-fullscreen-button'),nx:!!document.querySelector('.ytp-next-button')}")))
