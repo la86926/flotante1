@@ -5,6 +5,10 @@ from selenium.webdriver.common.actions.action_builder import ActionBuilder
 from selenium.webdriver.common.actions.pointer_input import PointerInput
 from selenium.webdriver.safari.options import Options
 U=sys.argv[1]; D='ci/safari/'
+import faulthandler,builtins
+faulthandler.dump_traceback_later(480,exit=True)
+T0=time.time(); _p=builtins.print
+def print(*a,**k): _p(f'{time.time()-T0:5.0f}s',*a,**{**k,'flush':True})
 html=open(D+'fake.html','rb').read(); mp4=open(D+'v.mp4','rb').read(); js=open('safari/VelocidadYT.user.js').read()
 class H(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
@@ -32,7 +36,7 @@ for i in range(5):
     try: print(time.strftime('%X'),'abriendo Safari',flush=True); d=webdriver.Remote('http://localhost:4455',options=o); break
     except Exception as e: print('sesion',i,str(e)[:400]); time.sleep(15)
 print('CAP',d.capabilities.get('browserVersion'),d.capabilities.get('safari:deviceName'),d.capabilities.get('safari:platformVersion'))
-d.set_script_timeout(20)
+d.set_script_timeout(20); d.command_executor.client_config.timeout=40
 ok=0;bad=[];n=0
 def chk(t,c,x=''):
     global ok

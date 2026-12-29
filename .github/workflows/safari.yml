@@ -10,17 +10,19 @@ concurrency:
 jobs:
   ipad:
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Probar
+        timeout-minutes: 22
         run: |
           mkdir -p r
           sudo safaridriver --enable || true
           pip3 install --break-system-packages -q selenium
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[(k,x['name'],x['udid']) for k in d if 'iOS' in k for x in d[k] if 'iPad' in x['name']];c.sort(key=lambda t:([int(n) for n in t[0].split('iOS-')[1].split('-')],'A16' in t[1]));print(c[-1][2]);print(c[-1],file=sys.stderr)" 2> r/dispositivo.txt)
           cat r/dispositivo.txt
-          date; xcrun simctl boot $UDID && xcrun simctl bootstatus $UDID -b > /dev/null
+          date; xcrun simctl boot $UDID && (xcrun simctl bootstatus $UDID -b > /dev/null & B=$!; for i in $(seq 1 300); do kill -0 $B 2>/dev/null || break; sleep 1; done; kill $B 2>/dev/null || true)
+          open -a Simulator || true; sleep 15; date
           date; python3 -u ci/safari/prueba.py $UDID 2>&1 | tee r/salida.txt
       - name: Guardar en ci-safari
         if: always()
