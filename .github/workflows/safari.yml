@@ -1,0 +1,33 @@
+name: Safari en iPad
+on:
+  push:
+    branches: [safari-prueba]
+permissions:
+  contents: write
+concurrency:
+  group: safari
+  cancel-in-progress: true
+jobs:
+  ipad:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probar
+        run: |
+          mkdir -p r
+          sudo safaridriver --enable || true
+          pip3 install --break-system-packages -q selenium
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[(k,x['name'],x['udid']) for k in d if 'iOS' in k for x in d[k] if 'iPad' in x['name']];c.sort(key=lambda t:([int(n) for n in t[0].split('iOS-')[1].split('-')],'Pro' in t[1]));print(c[-1][2]);print(c[-1],file=sys.stderr)" 2> r/dispositivo.txt)
+          cat r/dispositivo.txt
+          xcrun simctl boot $UDID && xcrun simctl bootstatus $UDID -b > /dev/null
+          python3 ci/safari/prueba.py $UDID 2>&1 | tee r/salida.txt
+      - name: Guardar en ci-safari
+        if: always()
+        run: |
+          cd r && echo ${{ github.sha }} > commit.txt
+          git init -q -b ci-safari
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Safari ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-safari
