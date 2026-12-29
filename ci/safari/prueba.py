@@ -6,7 +6,7 @@ from selenium.webdriver.common.actions.pointer_input import PointerInput
 from selenium.webdriver.safari.options import Options
 U=sys.argv[1]; D='ci/safari/'
 import faulthandler,builtins
-faulthandler.dump_traceback_later(480,exit=True)
+faulthandler.dump_traceback_later(900,exit=True)
 T0=time.time(); _p=builtins.print
 def print(*a,**k): _p(f'{time.time()-T0:5.0f}s',*a,**{**k,'flush':True})
 html=open(D+'fake.html','rb').read(); mp4=open(D+'v.mp4','rb').read(); js=open('safari/VelocidadYT.user.js').read()
@@ -36,7 +36,7 @@ for i in range(5):
     try: print(time.strftime('%X'),'abriendo Safari',flush=True); d=webdriver.Remote('http://localhost:4455',options=o); break
     except Exception as e: print('sesion',i,str(e)[:400]); time.sleep(15)
 print('CAP',d.capabilities.get('browserVersion'),d.capabilities.get('safari:deviceName'),d.capabilities.get('safari:platformVersion'))
-d.set_script_timeout(20); d.command_executor.client_config.timeout=40
+d.set_script_timeout(20); d.command_executor.client_config.timeout=110
 ok=0;bad=[];n=0
 def chk(t,c,x=''):
     global ok
@@ -95,11 +95,6 @@ def core(tag,fssel):
     print('  foto',E("return [window.sh,window.err]"),'toast',tx('.toast'),'fs',E("return !!(document.fullscreenElement||document.webkitFullscreenElement)"))
     chk(tag+' foto llega a compartir',E("return !!window.sh&&!window.err"),E("return window.err"))
 try:
-    d.get('http://127.0.0.1:8123/watch?v=AAAAAAAAAAA'); time.sleep(3)
-    print('UA',E('return navigator.userAgent'),E('return [innerWidth,innerHeight,navigator.maxTouchPoints]'))
-    inject(); time.sleep(1); core('imitacion','#fsb')
-except Exception: traceback.print_exc(); shot('error1')
-try:
     # YouTube real: este servidor no puede reproducir (pide iniciar sesión), así que solo se revisa la página pública.
     d.get('https://www.youtube.com/watch?v=aqz-KE-bpKQ'); time.sleep(8)
     sel=['#movie_player video','#movie_player .ytp-next-button','.ytp-fullscreen-button','ytd-masthead #end','#movie_player a.ytp-title-link']
@@ -113,5 +108,13 @@ try:
         r=d.execute_async_script("const [v,cb]=arguments;(async()=>{const h=await(await fetch('/watch?v='+v)).text();const c=__t.parseChapters(h);const i=await __t.getImage('https://i.ytimg.com/vi/'+v+'/maxresdefault.jpg');return [h.length,c&&c.length,c&&c.slice(0,3),i&&[i.width,i.height]]})().then(cb,e=>cb('error '+e))",v); print('  secciones',v,json.dumps(r,ensure_ascii=False))
     print('  errores',E('return er')); shot('real')
 except Exception: traceback.print_exc(); shot('error2')
+try:
+    for k in range(3):
+        try: d.get('http://127.0.0.1:8123/watch?v=AAAAAAAAAAA'); break
+        except Exception as e: print('carga lenta',str(e)[:80])
+    time.sleep(4)
+    print('UA',E('return navigator.userAgent'),E('return [innerWidth,innerHeight,navigator.maxTouchPoints]'))
+    inject(); time.sleep(1); core('imitacion','#fsb')
+except Exception: traceback.print_exc(); shot('error1')
 print(ok,'bien;',len(bad),'mal',bad)
 sd.terminate()
