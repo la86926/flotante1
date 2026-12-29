@@ -21,11 +21,15 @@ class H(BaseHTTPRequestHandler):
                 s.send_response(200); s.send_header('Content-Type','text/html; charset=utf-8'); s.send_header('Content-Security-Policy',"require-trusted-types-for 'script'"); s.send_header('Content-Length',str(len(html))); s.end_headers(); s.wfile.write(html)
         except Exception: pass
 threading.Thread(target=ThreadingHTTPServer(('127.0.0.1',8123),H).serve_forever,daemon=True).start()
-sd=subprocess.Popen(['safaridriver','-p','4455']); time.sleep(3)
+sd=subprocess.Popen(['safaridriver','-p','4455']); 
+import socket
+for i in range(60):
+    try: socket.create_connection(('localhost',4455),2).close(); print('driver listo',i); break
+    except OSError: time.sleep(1)
 o=Options(); o.set_capability('platformName','iOS'); o.set_capability('safari:useSimulator',True); o.set_capability('safari:deviceUDID',U)
 d=None
-for i in range(3):
-    try: d=webdriver.Remote('http://127.0.0.1:4455',options=o); break
+for i in range(5):
+    try: print(time.strftime('%X'),'abriendo Safari',flush=True); d=webdriver.Remote('http://localhost:4455',options=o); break
     except Exception as e: print('sesion',i,str(e)[:400]); time.sleep(15)
 print('CAP',d.capabilities.get('browserVersion'),d.capabilities.get('safari:deviceName'),d.capabilities.get('safari:platformVersion'))
 d.set_script_timeout(20)
@@ -90,7 +94,7 @@ try:
 except Exception: traceback.print_exc(); shot('error1')
 try:
     d.quit(); subprocess.run(['xcrun','simctl','terminate',U,'com.apple.mobilesafari']); time.sleep(3)
-    d=webdriver.Remote('http://127.0.0.1:4455',options=o); E=d.execute_script; d.set_script_timeout(20)
+    d=webdriver.Remote('http://localhost:4455',options=o); E=d.execute_script; d.set_script_timeout(20)
     for u in ['https://www.youtube.com/watch?v=aqz-KE-bpKQ','https://www.youtube.com/watch?v=jNQXAC9IVRw']:
         d.get(u); time.sleep(9); shot('real-carga')
         print('REAL',d.current_url,d.title,json.dumps(E("const v=document.querySelector('#movie_player video');const p=document.querySelector('#movie_player');return {v:v&&[v.readyState,v.paused,v.duration,v.videoWidth,v.offsetWidth],p:p&&p.className,err:(document.querySelector('.ytp-error,ytd-enforcement-message-view-model')||{}).innerText,fs:!!document.querySelector('.ytp-fullscreen-button'),nx:!!document.querySelector('.ytp-next-button')}")))
