@@ -1,0 +1,67 @@
+   35s driver listo 25
+   35s 06:54:12 abriendo Safari
+   56s CAP 26.2 iPad (A16) 26.2
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49934)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+   75s UA Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15 [820, 1094, 5]
+   76s OK    imitacion burbuja
+   91s   rect [570, 459, 56, 56]
+  104s   eventos [["pointerdown", -1308709828, 598, 487, "c bubble", 43338], ["touchstart", null, 0, 0, "c bubble", 43346]]
+  106s   1s despues None [["pointerdown", -1308709828, 598, 487, "c bubble", 43338], ["touchstart", null, 0, 0, "c bubble", 43346]]
+  108s   toque corto None [["pointerdown", -1308709828, 598, 487, "c bubble", 43338], ["touchstart", null, 0, 0, "c bubble", 43346], ["pointerup", -1308709828, 598, 487, "c bubble", 45631], ["touchend", null, 0, 0, "c bubble", 45631], ["pointerdown", -1308709827, 598, 487, "c bubble", 45918], ["touchstart", null, 0, 0, "c bubble", 45918]]
+  108s FALLA imitacion panel abre con toque 
+  108s   (no visible: [aria-label="Subir velocidad"] )
+  108s   (no visible: [aria-label="Subir velocidad"] )
+  109s FALLA imitacion velocidad sube y se queda (1, 1, '1x')
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  109s   (no visible: [aria-label="Subir velocidad"] )
+  110s   (no visible: [aria-label="Subir velocidad"] )
+  113s FALLA imitacion 4x real (1, 1.769690374333285, 4.999522207666704)
+  113s   (no visible: .speed )
+  114s OK    imitacion numero=1x
+  114s   (no visible: [aria-label="Adelantar 10 segundos"] )
+  115s FALLA imitacion +10 (5.8408992076666815, 6.602774458000023)
+  115s   (no visible: [aria-label="Retroceder 5 segundos"] )
+  115s FALLA imitacion -5 (6.610399458000042, 7.338136957666687)
+  115s   seccion:  | tiempo: 0:00
+Traceback (most recent call last):
+  File "/Users/runner/work/flotante1/flotante1/ci/safari/prueba.py", line 104, in <module>
+    inject(); time.sleep(1); core('imitacion','#fsb')
+                             ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/flotante1/flotante1/ci/safari/prueba.py", line 88, in core
+    r=rect('.bar'); path([(r[0]+30,r[1]+12),(r[0]+100,r[1]+12),(r[0]+r[2]/2,r[1]+12)]); time.sleep(1)
+                           ~^^^
+TypeError: 'NoneType' object is not subscriptable
+  145s REAL https://www.youtube.com/watch?v=aqz-KE-bpKQ Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - YouTube {"err": null, "p": "html5-video-player ytp-transparent ytp-exp-bottom-control-flexbox ytp-modern-caption ytp-exp-ppp-update ytp-livebadge-color ytp-grid-scrollable ytp-delhi-modern ytp-delhi-modern-icons ytp-delhi-horizontal-volume-controls ytp-delhi-modern-compact-controls ytp-cards-teaser-dismissible unstarted-mode ytp-hide-controls ytp-hide-info-bar ytp-disable-bottom-gradient ytp-large-width-mode ytp-hide-fullscreen-title ytp-heat-map", "fs": true, "nx": true, "v": [0, true, null, 0, 820]}
+  165s REAL https://www.youtube.com/watch?v=jNQXAC9IVRw Me at the zoo - YouTube {"err": null, "p": "html5-video-player ytp-transparent ytp-exp-bottom-control-flexbox ytp-modern-caption ytp-exp-ppp-update ytp-livebadge-color ytp-grid-scrollable ytp-delhi-modern ytp-delhi-modern-icons ytp-delhi-horizontal-volume-controls ytp-delhi-modern-compact-controls ytp-cards-teaser-dismissible unstarted-mode ytp-hide-controls ytp-hide-info-bar ytp-disable-bottom-gradient ytp-large-width-mode ytp-hide-fullscreen-title ytp-heat-map", "fs": true, "nx": true, "v": [0, true, null, 0, 820]}
+  170s 2 bien; 5 mal ['imitacion panel abre con toque', 'imitacion velocidad sube y se queda', 'imitacion 4x real', 'imitacion +10', 'imitacion -5']
