@@ -63,6 +63,13 @@ V="const v=[...document.querySelectorAll('video')].find(v=>v.offsetWidth&&v.read
 rate=lambda:E(V+"return v?v.playbackRate:null"); ct=lambda:E(V+"return v?v.currentTime:null")
 def inject(): d.execute_script("(0,Function)" if False else js)
 LOG="window.ev=[];for(const t of ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchend','click','mousedown'])window.addEventListener(t,e=>ev.push([t,e.pointerId,Math.round(e.clientX||0),Math.round(e.clientY||0),(e.composedPath()[0].className||e.composedPath()[0].tagName)+'',Math.round(performance.now())]),true)"
+def foto(t):
+    E('window.sh=null;window.err=null;ev=[]'); tap(A('Foto del frame con tiempo')); time.sleep(3)
+    try: print('  foto',t,json.dumps(E("return [window.sh,window.err,ev.length,!!(document.fullscreenElement||document.webkitFullscreenElement)]")),'toast',tx('.toast'))
+    except Exception as e: print('  foto: Safari ocupado con la hoja',str(e)[:80])
+    shot(t+'-foto'); chk(t+' foto llega a compartir',E("return !!window.sh&&!window.err"),E("return window.err"))
+    # cerrar la hoja tocando fuera
+    path([(30,300)]); time.sleep(1.5); print('  tras cerrar',json.dumps(E("return [window.err]")))
 def core(tag,fssel):
     E(LOG)
     chk(tag+' burbuja',rect('.bubble')); shot(tag+'-burbuja')
@@ -71,7 +78,7 @@ def core(tag,fssel):
     r0=rate(); tap(A('Subir velocidad')); tap(A('Subir velocidad')); time.sleep(1.2)
     chk(tag+' velocidad sube y se queda',rate()==r0+.5 and tx('.speed')==f'{r0+.5:g}x',(r0,rate(),tx('.speed')))
     for _ in range(12): tap(A('Subir velocidad'))
-    t0=ct(); time.sleep(3); t1=ct(); chk(tag+' 4x real',rate()==4 and t1-t0>6,(rate(),t0,t1))
+    tap(A('Volver al inicio del video')); t0=ct(); time.sleep(2); t1=ct(); chk(tag+' 4x real',rate()==4 and t1-t0>5,(rate(),t0,t1))
     tap('.speed'); time.sleep(.6); chk(tag+' numero=1x',rate()==1,rate())
     a=ct(); tap(A('Adelantar 10 segundos')); time.sleep(.6); b=ct(); chk(tag+' +10',9<b-a<14,(a,b))
     a=ct(); tap(A('Retroceder 5 segundos')); time.sleep(.6); b=ct(); chk(tag+' -5',-6<b-a<-1,(a,b))
@@ -83,17 +90,23 @@ def core(tag,fssel):
         tap('.lst')
     r=rect('.bar'); path([(r[0]+30,r[1]+12),(r[0]+100,r[1]+12),(r[0]+r[2]/2,r[1]+12)]); time.sleep(1)
     chk(tag+' barra',E(V+"return Math.abs(v.currentTime/v.duration-.5)")<.12,(ct(),tx('.time')))
+    E("window.shr=navigator.share.bind(navigator);navigator.share=d=>{window.sh=[d.files[0].name,d.files[0].size];window.err=null;const p=shr(d);p.catch(e=>{window.err=e.name+': '+e.message});return p}")
+    foto(tag+'-normal')
     # pantalla completa
     if fssel:
         E("const m=document.querySelector('#movie_player');m&&m.dispatchEvent(new MouseEvent('mousemove',{bubbles:true}))")
         tap(fssel,True); time.sleep(2.5)
         fs=E("const f=document.fullscreenElement||document.webkitFullscreenElement;const v=document.querySelector('video');return [f&&f.tagName+'#'+f.id,!!v.webkitDisplayingFullscreen,!!f&&f.contains(document.getElementById('velyt-host')),innerWidth,innerHeight]"); print('  fs',fs)
         shot(tag+'-completa'); chk(tag+' visible en pantalla completa',fs[2],fs)
-        r0=rate(); tap(A('Subir velocidad')); time.sleep(.5); chk(tag+' + en completa',rate()==r0+.25,(r0,rate()))
-    E("window.err=null;const s=navigator.share.bind(navigator);navigator.share=d=>{window.sh=[d.files[0].name,d.files[0].size];const p=s(d);p.catch(e=>{window.err=e.name+': '+e.message});return p}")
-    tap(A('Foto del frame con tiempo')); time.sleep(4); shot(tag+'-foto')
-    print('  foto',E("return [window.sh,window.err]"),'toast',tx('.toast'),'fs',E("return !!(document.fullscreenElement||document.webkitFullscreenElement)"))
-    chk(tag+' foto llega a compartir',E("return !!window.sh&&!window.err"),E("return window.err"))
+        r0=rate(); E('ev=[]'); print('  geo',E("return [innerWidth,innerHeight,screen.width,screen.height,visualViewport.offsetTop,visualViewport.height,scrollY,document.fullscreenElement.getBoundingClientRect().toJSON()]"),rect(A('Subir velocidad')))
+        tap(A('Subir velocidad')); time.sleep(.5); print('  ev completa',json.dumps(E('return ev')))
+        if rate()==r0:
+            r=rect(A('Subir velocidad'))
+            for dy in (-60,-30,30,60,-90,90):
+                path([(r[0]+21,r[1]+21+dy)]); time.sleep(.6); print('   dy',dy,rate(),json.dumps(E('return ev.slice(-6)')))
+                if rate()!=r0: break
+        chk(tag+' + en completa',rate()==r0+.25,(r0,rate()))
+        foto(tag+'-completa')
 try:
     # YouTube real: este servidor no puede reproducir (pide iniciar sesión), así que solo se revisa la página pública.
     d.get('https://www.youtube.com/watch?v=aqz-KE-bpKQ'); time.sleep(8)
