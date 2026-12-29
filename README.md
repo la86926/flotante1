@@ -24,6 +24,16 @@ App Android con un botón flotante para subir o bajar la velocidad de los videos
 2. Abre la app y activa los dos permisos (Accesibilidad y Acceso a notificaciones).
 3. Si Android bloquea el interruptor: Información de la app → ⋮ → *Permitir ajustes restringidos*.
 
+## Safari en iPad
+
+La misma burbuja para YouTube en Safari, con la app gratuita [Userscripts](https://apps.apple.com/app/userscripts/id1463298887).
+
+1. Instala Userscripts y actívala en Ajustes → Apps → Safari → Extensiones, con permiso para youtube.com.
+2. Abre en Safari [VelocidadYT.user.js](https://raw.githubusercontent.com/la86926/flotante1/main/safari/VelocidadYT.user.js), toca la extensión Userscripts e instala.
+3. Mira YouTube en Safari, no en la app de YouTube.
+
+La prueba en un iPad simulado está en la rama `safari-prueba`.
+
 ## Cómo se prueba
 
 Cada cambio se compila y se prueba en emuladores Android 11 y 14 con una "YouTube de prueba" (`android-app/fakeyt`) que imita el menú de velocidad. Solo si pasa la prueba se publica el APK.
