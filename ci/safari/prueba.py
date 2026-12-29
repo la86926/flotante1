@@ -53,7 +53,7 @@ def path(pts,wait=.05):
     a=ActionBuilder(d,mouse=PointerInput('touch','dedo'),duration=60); p=a.pointer_action
     p.move_to_location(int(pts[0][0]),int(pts[0][1])); p.pointer_down()
     for q in pts[1:]: p.move_to_location(int(q[0]),int(q[1])); p.pause(wait)
-    p.pause(.05); p.pointer_up(); a.perform()
+    p.pause(.05); p.pointer_up(); p.pause(.1); a.perform(); a.clear_actions()
 def tap(sel,page=False):
     r=E("const r=document.querySelector(arguments[0]).getBoundingClientRect();return [r.x,r.y,r.width,r.height]",sel) if page else rect(sel)
     if not r: print('  (no visible:',sel,')'); return False
@@ -67,10 +67,6 @@ def core(tag,fssel):
     E(LOG)
     chk(tag+' burbuja',rect('.bubble')); shot(tag+'-burbuja')
     print('  rect',rect('.bubble')); tap('.bubble'); print('  eventos',json.dumps(E('return ev')))
-    if not rect('.panel'):
-        time.sleep(1); print('  1s despues',rect('.panel'),json.dumps(E('return ev')))
-        r=rect('.bubble'); subprocess.run(['true'])
-        a=ActionBuilder(d,mouse=PointerInput('touch','dedo')); a.pointer_action.move_to_location(int(r[0]+28),int(r[1]+28)); a.pointer_action.pointer_down(); a.pointer_action.pointer_up(); a.perform(); time.sleep(1); print('  toque corto',rect('.panel'),json.dumps(E('return ev'))); 
     chk(tag+' panel abre con toque',rect('.panel'))
     r0=rate(); tap(A('Subir velocidad')); tap(A('Subir velocidad')); time.sleep(1.2)
     chk(tag+' velocidad sube y se queda',rate()==r0+.5 and tx('.speed')==f'{r0+.5:g}x',(r0,rate(),tx('.speed')))
@@ -107,7 +103,10 @@ try:
     for u in ['https://www.youtube.com/watch?v=aqz-KE-bpKQ','https://www.youtube.com/watch?v=jNQXAC9IVRw']:
         d.get(u); time.sleep(9); shot('real-carga')
         print('REAL',d.current_url,d.title,json.dumps(E("const v=document.querySelector('#movie_player video');const p=document.querySelector('#movie_player');return {v:v&&[v.readyState,v.paused,v.duration,v.videoWidth,v.offsetWidth],p:p&&p.className,err:(document.querySelector('.ytp-error,ytd-enforcement-message-view-model')||{}).innerText,fs:!!document.querySelector('.ytp-fullscreen-button'),nx:!!document.querySelector('.ytp-next-button')}")))
-        st=E("const v=document.querySelector('#movie_player video');if(v){v.muted=true;v.play().catch(()=>{})}return v?v.readyState:0"); time.sleep(4)
+        for k in range(4):
+            if (E("const v=document.querySelector('#movie_player video');return v?v.readyState:0") or 0)>0: break
+            tap('#movie_player',True); time.sleep(5)
+        shot('real-tras-tocar'); print('  estado',json.dumps(E("const v=document.querySelector('#movie_player video');return [v.readyState,v.paused,v.duration,v.videoWidth,document.querySelector('#movie_player').innerText.slice(0,300)]")))
         if (E("const v=document.querySelector('#movie_player video');return v?v.readyState:0") or 0)<1: continue
         inject(); time.sleep(1.5); core('real','.ytp-fullscreen-button'); break
 except Exception: traceback.print_exc(); shot('error2')
