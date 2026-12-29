@@ -8,7 +8,7 @@
 // @icon         https://raw.githubusercontent.com/la86926/flotante1/main/logo.svg
 // @updateURL    https://raw.githubusercontent.com/la86926/flotante1/main/safari/VelocidadYT.user.js
 // @downloadURL  https://raw.githubusercontent.com/la86926/flotante1/main/safari/VelocidadYT.user.js
-// @grant        GM.xmlHttpRequest
+// @grant        none
 // @inject-into  content
 // @run-at       document-end
 // @noframes
@@ -755,15 +755,8 @@
 
   async function getImage(url) {
     try {
-      let blob;
-      if (typeof GM !== 'undefined' && GM.xmlHttpRequest) {
-        const r = await GM.xmlHttpRequest({ method: 'GET', url, responseType: 'blob', timeout: 8000 });
-        blob = r.status === 200 && r.response;
-      } else {
-        const r = await fetch(url);
-        blob = r.ok && await r.blob();
-      }
-      return blob ? await createImageBitmap(blob) : null;
+      const r = await fetch(url);
+      return r.ok ? await createImageBitmap(await r.blob()) : null;
     } catch { return null; }
   }
   async function saveCover() {

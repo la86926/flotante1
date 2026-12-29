@@ -57,7 +57,9 @@ def path(pts,wait=.05):
 def tap(sel,page=False):
     r=E("const r=document.querySelector(arguments[0]).getBoundingClientRect();return [r.x,r.y,r.width,r.height]",sel) if page else rect(sel)
     if not r: print('  (no visible:',sel,')'); return False
-    path([(r[0]+r[2]/2,r[1]+r[3]/2)]); time.sleep(.45); return True
+    # en pantalla completa la herramienta toca más arriba de lo pedido (desplazamiento de la página)
+    off=E('return document.fullscreenElement?scrollY:0')
+    path([(r[0]+r[2]/2,r[1]+r[3]/2+off)]); time.sleep(.45); return True
 A=lambda s:f'[aria-label="{s}"]'
 V="const v=[...document.querySelectorAll('video')].find(v=>v.offsetWidth&&v.readyState>0);"
 rate=lambda:E(V+"return v?v.playbackRate:null"); ct=lambda:E(V+"return v?v.currentTime:null")
