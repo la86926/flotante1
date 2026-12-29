@@ -100,15 +100,18 @@ try:
     inject(); time.sleep(1); core('imitacion','#fsb')
 except Exception: traceback.print_exc(); shot('error1')
 try:
-    for u in ['https://www.youtube.com/watch?v=aqz-KE-bpKQ','https://www.youtube.com/watch?v=jNQXAC9IVRw']:
-        d.get(u); time.sleep(9); shot('real-carga')
-        print('REAL',d.current_url,d.title,json.dumps(E("const v=document.querySelector('#movie_player video');const p=document.querySelector('#movie_player');return {v:v&&[v.readyState,v.paused,v.duration,v.videoWidth,v.offsetWidth],p:p&&p.className,err:(document.querySelector('.ytp-error,ytd-enforcement-message-view-model')||{}).innerText,fs:!!document.querySelector('.ytp-fullscreen-button'),nx:!!document.querySelector('.ytp-next-button')}")))
-        for k in range(4):
-            if (E("const v=document.querySelector('#movie_player video');return v?v.readyState:0") or 0)>0: break
-            tap('#movie_player',True); time.sleep(5)
-        shot('real-tras-tocar'); print('  estado',json.dumps(E("const v=document.querySelector('#movie_player video');return [v.readyState,v.paused,v.duration,v.videoWidth,document.querySelector('#movie_player').innerText.slice(0,300)]")))
-        if (E("const v=document.querySelector('#movie_player video');return v?v.readyState:0") or 0)<1: continue
-        inject(); time.sleep(1.5); core('real','.ytp-fullscreen-button'); break
+    # YouTube real: este servidor no puede reproducir (pide iniciar sesión), así que solo se revisa la página pública.
+    d.get('https://www.youtube.com/watch?v=aqz-KE-bpKQ'); time.sleep(8)
+    sel=['#movie_player video','#movie_player .ytp-next-button','.ytp-fullscreen-button','ytd-masthead #end','#movie_player a.ytp-title-link']
+    print('REAL',d.current_url,json.dumps(E('return arguments[0].map(q=>[q,!!document.querySelector(q)])',sel)))
+    E("window.er=[];window.addEventListener('error',e=>er.push(e.message));addEventListener('securitypolicyviolation',e=>er.push('csp '+e.violatedDirective+' '+e.blockedURI))")
+    mk="  setChapters(null, '');\n  setBar(0);"; assert mk in js
+    E(js.replace(mk,"  window.__t={parseChapters,getImage,title,videoId};\n"+mk)); time.sleep(1.5)
+    chk('real: se instala en la pagina',E("return !!document.getElementById('velyt-host')")); chk('real: sin video no aparece',not rect('.bubble'))
+    print('  titulo/id',E('return [__t.title(),__t.videoId()]'))
+    for v in sys.argv[2].split(','):
+        r=d.execute_async_script("const [v,cb]=arguments;(async()=>{const h=await(await fetch('/watch?v='+v)).text();const c=__t.parseChapters(h);const i=await __t.getImage('https://i.ytimg.com/vi/'+v+'/maxresdefault.jpg');return [h.length,c&&c.length,c&&c.slice(0,3),i&&[i.width,i.height]]})().then(cb,e=>cb('error '+e))",v); print('  secciones',v,json.dumps(r,ensure_ascii=False))
+    print('  errores',E('return er')); shot('real')
 except Exception: traceback.print_exc(); shot('error2')
 print(ok,'bien;',len(bad),'mal',bad)
 sd.terminate()

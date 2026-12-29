@@ -23,7 +23,7 @@ jobs:
           cat r/dispositivo.txt
           date; xcrun simctl boot $UDID && (xcrun simctl bootstatus $UDID -b > /dev/null & B=$!; for i in $(seq 1 300); do kill -0 $B 2>/dev/null || break; sleep 1; done; kill $B 2>/dev/null || true)
           open -a Simulator || true; sleep 15; date
-          date; python3 -u ci/safari/prueba.py $UDID 2>&1 | tee r/salida.txt
+          date; python3 -u ci/safari/prueba.py $UDID eZPCVg4Jk00,jqyGUK4VvjQ,7fmgMflwUXA,8M6zWC-2URw 2>&1 | tee r/salida.txt
       - name: Guardar en ci-safari
         if: always()
         run: |
