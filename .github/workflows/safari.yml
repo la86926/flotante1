@@ -1,7 +1,7 @@
 name: Safari en iPad
 on:
   push:
-    branches: [safari-prueba]
+    branches: [safari-movil]
 permissions:
   contents: write
 concurrency:

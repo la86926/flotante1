@@ -9,7 +9,7 @@ import faulthandler,builtins
 faulthandler.dump_traceback_later(900,exit=True)
 T0=time.time(); _p=builtins.print
 def print(*a,**k): _p(f'{time.time()-T0:5.0f}s',*a,**{**k,'flush':True})
-html=open(D+'fake.html','rb').read(); mp4=open(D+'v.mp4','rb').read(); js=open('safari/VelocidadYT.user.js').read()
+html=open(D+'fake.html','rb').read(); htmlm=open(D+'fake-m.html','rb').read(); mp4=open(D+'v.mp4','rb').read(); js=open('safari/VelocidadYT.user.js').read()
 class H(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(s,*a): pass
@@ -22,6 +22,7 @@ class H(BaseHTTPRequestHandler):
                 if m: s.send_header('Content-Range',f'bytes {a}-{e}/{len(mp4)}')
                 s.send_header('Content-Length',str(e-a+1)); s.end_headers(); s.wfile.write(mp4[a:e+1])
             else:
+                html=htmlm if 'm=1' in s.path else globals()['html']
                 s.send_response(200); s.send_header('Content-Type','text/html; charset=utf-8'); s.send_header('Content-Security-Policy',"require-trusted-types-for 'script'"); s.send_header('Content-Length',str(len(html))); s.end_headers(); s.wfile.write(html)
         except Exception: pass
 threading.Thread(target=ThreadingHTTPServer(('127.0.0.1',8123),H).serve_forever,daemon=True).start()
@@ -109,27 +110,34 @@ def core(tag,fssel):
                 if rate()!=r0: break
         chk(tag+' + en completa',rate()==r0+.25,(r0,rate()))
         foto(tag+'-completa')
-try:
-    # YouTube real: este servidor no puede reproducir (pide iniciar sesión), así que solo se revisa la página pública.
-    d.get('https://www.youtube.com/watch?v=aqz-KE-bpKQ'); time.sleep(8)
-    sel=['#movie_player video','#movie_player .ytp-next-button','.ytp-fullscreen-button','ytd-masthead #end','#movie_player a.ytp-title-link']
-    print('REAL',d.current_url,json.dumps(E('return arguments[0].map(q=>[q,!!document.querySelector(q)])',sel)))
-    E("window.er=[];window.addEventListener('error',e=>er.push(e.message));addEventListener('securitypolicyviolation',e=>er.push('csp '+e.violatedDirective+' '+e.blockedURI))")
-    mk="  setChapters(null, '');\n  setBar(0);"; assert mk in js
-    E(js.replace(mk,"  window.__t={parseChapters,getImage,title,videoId};\n"+mk)); time.sleep(1.5)
-    chk('real: se instala en la pagina',E("return !!document.getElementById('velyt-host')")); chk('real: sin video no aparece',not rect('.bubble'))
-    print('  titulo/id',E('return [__t.title(),__t.videoId()]'))
-    for v in sys.argv[2].split(','):
-        r=d.execute_async_script("const [v,cb]=arguments;(async()=>{const h=await(await fetch('/watch?v='+v)).text();const c=__t.parseChapters(h);const i=await __t.getImage('https://i.ytimg.com/vi/'+v+'/maxresdefault.jpg');return [h.length,c&&c.length,c&&c.slice(0,3),i&&[i.width,i.height]]})().then(cb,e=>cb('error '+e))",v); print('  secciones',v,json.dumps(r,ensure_ascii=False))
-    print('  errores',E('return er')); shot('real')
-except Exception: traceback.print_exc(); shot('error2')
-try:
+def abre(u):
     for k in range(3):
-        try: d.get('http://127.0.0.1:8123/watch?v=AAAAAAAAAAA'); break
+        try: d.get(u); break
         except Exception as e: print('carga lenta',str(e)[:80])
     time.sleep(4)
-    print('UA',E('return navigator.userAgent'),E('return [innerWidth,innerHeight,navigator.maxTouchPoints]'))
-    inject(); time.sleep(1); core('imitacion','#fsb')
-except Exception: traceback.print_exc(); shot('error1')
+FS="const f=document.fullscreenElement;const q=s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)};return {fs:f&&f.tagName+'#'+f.id,burbuja:!!f&&f.contains(document.getElementById('velyt-host')),nativo:window.nativo||0,player:q('#player'),video:q('video'),win:[innerWidth,innerHeight],body:document.body.getAttribute('faux-fullscreen'),cls:document.documentElement.className}"
+def comprueba(tag):
+    r=E(FS); print('  ',tag,json.dumps(r)); return r
+try:
+    abre('http://127.0.0.1:8123/watch?v=AAAAAAAAAAA&m=1'); inject(); time.sleep(1); core('movil','#fsb')
+    r=comprueba('completa'); chk('movil pantalla completa con todo el reproductor',r['fs']=='DIV#player-container-id' and not r['nativo'] and r['video'][2:]==r['win'],r)
+    tap('#fsb',True); time.sleep(2); r=comprueba('salida'); chk('movil el mismo boton sale',r['fs'] is None and not r['nativo'] and r['video'][2:]==r['player'][2:],r); shot('movil-salida')
+except Exception: traceback.print_exc(); shot('error-movil')
+try:
+    import base64
+    abre('https://m.youtube.com/watch?v=aqz-KE-bpKQ'); time.sleep(5); print('REAL',d.current_url,E("return [navigator.userAgent.slice(0,60),!!document.querySelector('#player-container-id'),innerWidth,innerHeight]")); shot('real-movil')
+    if E("return !!document.querySelector('#player-container-id')"):
+        b=base64.b64encode(mp4).decode(); E("window.b64=''")
+        for i in range(0,len(b),200000): E("b64+=arguments[0]",b[i:i+200000])
+        # sin iniciar sesion YouTube no reproduce aqui: se pone un video propio dentro de su pagina real para ver el ajuste
+        E("""const a=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const v=document.querySelector('#movie_player video');v.src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));v.muted=true;v.loop=true;v.playsInline=true;v.play().catch(e=>{window.pe=e.message});
+          document.querySelector('#player').style.cssText='display:flex';
+          const f=document.createElement('button');f.className='icon-button fullscreen-icon';f.id='fsb';f.textContent='fs';f.style.cssText='position:absolute;right:24px;bottom:30px;width:48px;height:48px;z-index:9;background:#fff';document.querySelector('#player-control-container').append(f)""")
+        time.sleep(4); inject(); time.sleep(2); comprueba('real antes'); chk('real movil: burbuja',rect('.bubble')); shot('real-movil-burbuja')
+        tap('#fsb',True); time.sleep(3); r=comprueba('real completa'); shot('real-movil-completa')
+        chk('real movil: pantalla completa con burbuja',r['fs']=='DIV#player-container-id' and r['burbuja'] and r['video'][2:]==r['win'],r)
+        r0=rate(); tap('.bubble'); tap(A('Subir velocidad')); time.sleep(.5); chk('real movil: responde en completa',rate()==r0+.25,(r0,rate())); time.sleep(3); shot('real-movil-panel')
+        tap('#fsb',True); time.sleep(2.5); comprueba('real salida'); shot('real-movil-salida')
+except Exception: traceback.print_exc(); shot('error-real')
 print(ok,'bien;',len(bad),'mal',bad)
 sd.terminate()

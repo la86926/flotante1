@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>(3) Video de prueba: uno / dos - YouTube</title>
+<style>body{margin:0;background:#fff;font-family:sans-serif}.mobile-topbar-header{position:fixed;top:0;left:0;right:0;height:48px;background:#111;z-index:3}.topbar-button-search-button{position:absolute;right:50px;width:48px;height:48px}
+.player-container{position:fixed;top:48px;left:0;right:256px;z-index:2}.player-container .player-size{position:relative;width:100%;padding-bottom:56.25%;overflow:hidden;background:#000}#movie_player{position:absolute;inset:0;overflow:hidden}video{position:absolute}
+#player-control-overlay{position:absolute;inset:0}.player-controls-middle{position:absolute;top:50%;width:100%;text-align:center}.player-controls-bottom{position:absolute;bottom:30px;right:24px}.fullscreen-icon{width:48px;height:48px}
+[faux-fullscreen=true] #player-control-container,[faux-fullscreen=true] .player-container #player{position:fixed;top:0;left:0;right:0;bottom:0;padding-bottom:0}</style></head><body>
+<header class="mobile-topbar-header"><button class="topbar-button-search-button">b</button></header>
+<div id="player-container-id" class="player-container sticky-player"><div id="player" class="player-api player-size"><div id="movie_player" class="html5-video-player ytp-mweb-player"><div class="html5-video-container"><video class="html5-main-video" src="/v.mp4" playsinline muted loop></video></div></div></div>
+<div id="player-control-container"><ytm-custom-control><div id="player-control-overlay"><div class="player-controls-middle"><button class="icon-button player-middle-controls-prev-next-button">ant</button><button class="icon-button">play</button><button class="icon-button player-middle-controls-prev-next-button ytp-next-button">sig</button></div>
+<div class="player-controls-bottom"><button class="icon-button fullscreen-icon" id="fsb" aria-label="Pantalla completa">fs</button></div><div class="player-controls-top" style="position:absolute;left:10px;top:10px"><button id="ytmenu">1.5</button></div></div></ytm-custom-control></div></div><p style="height:1500px">comentarios</p>
+<script>
+var ytInitialData = {"a":[{"macroMarkersListItemRenderer":{"title":{"simpleText":"Inicio \"con\" {llaves}"},"timeDescription":{"simpleText":"0:00"}}},{"macroMarkersListItemRenderer":{"title":{"runs":[{"text":"Parte dos"}]},"timeDescription":{"simpleText":"0:10"}}},{"macroMarkersListItemRenderer":{"title":{"simpleText":"Parte tres"},"timeDescription":{"simpleText":"0:20"}}},{"macroMarkersListItemRenderer":{"title":{"simpleText":"Inicio repetido"},"timeDescription":{"simpleText":"0:00"}}}]};
+const v=document.querySelector('video');window.playerClicks=0;
+document.getElementById('movie_player').addEventListener('click',()=>window.playerClicks++);
+document.body.addEventListener('click',()=>window.bodyClicks=(window.bodyClicks||0)+1);
+document.getElementById('ytmenu').onclick=()=>{v.playbackRate=1.5};
+document.querySelector('.ytp-next-button').onclick=()=>{history.pushState({},'','/watch?v=BBBBBBBBBBB');document.title='Segundo - YouTube';v.load();v.play()};
+document.getElementById('fsb').onclick=()=>{window.nativo=(window.nativo||0)+1;v.requestFullscreen()};
+const med=()=>{const r=document.getElementById('player').getBoundingClientRect();v.style.width=r.width+'px';v.style.height=r.height+'px'};med();addEventListener('resize',med);
+document.addEventListener('fullscreenchange',()=>{document.body.setAttribute('faux-fullscreen',String(!!document.fullscreenElement))});
+v.play();
+</script></body></html>
