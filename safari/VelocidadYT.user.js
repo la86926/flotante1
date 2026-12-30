@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         VelocidadYT de L
 // @description  Botón flotante para YouTube en Safari (iPad): velocidad, fotos del frame, portada, saltos y secciones
-// @version      1.0.0
+// @version      1.0.1
 // @author       Luis Anto
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -406,8 +406,8 @@
   document.addEventListener('pointerdown', (e) => {
     const t = e.target;
     if (t === host || !(t instanceof Element)) return;
-    if (t.closest('.ytp-popup, .ytp-settings-menu, [role=menu], [role=dialog], [role=listbox], bottom-sheet-container, ytm-menu')) menuAt = Date.now();
-    else if (t.closest('.html5-video-player')) holding = true;
+    if (t.closest('.ytp-popup, .ytp-settings-menu, [role=menu], [role=dialog], [role=listbox], bottom-sheet-container, ytm-menu, .player-controls-top')) menuAt = Date.now();
+    else if (t.closest('.html5-video-player, #player-control-container')) holding = true;
   }, true);
   for (const t of ['pointerup', 'pointercancel']) {
     document.addEventListener(t, () => { if (holding) { holding = false; setTimeout(onRate, 400); } }, true);
@@ -435,11 +435,17 @@
     video.currentTime = Math.max(0, Math.min(s, end));
     setTimeout(tick, 60);
   }
+  /** Versión móvil: el último de los botones anterior / siguiente. */
+  function mobileNext() {
+    const all = document.querySelectorAll('.player-controls-middle .player-middle-controls-prev-next-button, player-middle-controls .player-middle-controls-prev-next-button');
+    const b = all[all.length - 1];
+    return b && (b.matches('button') ? b : b.querySelector('button') || b);
+  }
   function nextVideo() {
     const shorts = location.pathname.startsWith('/shorts');
     const b = shorts
       ? $('#navigation-button-down button')
-      : $('#movie_player .ytp-next-button') || $('.player-controls-middle button[aria-label*="iguiente"], .player-controls-middle button[aria-label*="ext"]');
+      : $('#movie_player .ytp-next-button') || mobileNext();
     if (!b || b.getAttribute('aria-disabled') === 'true' || b.disabled) return flash();
     b.click();
   }
@@ -835,7 +841,7 @@
     const showBack = active && (hideVideo || hideReopen) && !fs;
     back.hidden = !showBack;
     if (showBack) {
-      const e = $('ytd-masthead #end, ytm-mobile-topbar-renderer .topbar-menu-button-avatar-button'), r = e && e.getBoundingClientRect();
+      const e = $('ytd-masthead #end, .mobile-topbar-header .topbar-button-search-button'), r = e && e.getBoundingClientRect();
       const ok = r && r.width && r.left > 60 && r.top >= 0;
       back.style.transform = `translate(${ok ? r.left - 44 : vw - 44}px, ${ok ? r.top + r.height / 2 - 18 : 8}px)`;
     }
@@ -851,6 +857,44 @@
     shotTL.textContent = clock(p);
     setBar(d > 0 ? p / d : 0);
     showChapterAt(p);
+  }
+
+  // ---------- Pantalla completa en la versión móvil ----------
+
+  // En iPad, m.youtube.com manda solo el <video> a pantalla completa y Apple no deja poner nada encima.
+  // Aquí se manda el reproductor entero, como hace YouTube en Android; su página ya trae los estilos para eso.
+  const fsNow = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const pageCss = document.createElement('style');
+  pageCss.textContent = `
+    html.velyt-fs #player-container-id { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+      max-width: none !important; max-height: none !important; margin: 0 !important; background: #000 !important; }
+    html.velyt-fs #player-container-id #player { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+      max-height: none !important; padding: 0 !important; aspect-ratio: auto !important; }
+    html.velyt-fs #player-container-id .html5-video-container { width: 100% !important; height: 100% !important; }
+    html.velyt-fs #player-container-id video { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: contain !important; }
+    html.velyt-fs #player-control-container { position: absolute !important; inset: 0 !important; }`;
+  (document.head || document.documentElement).append(pageCss);
+  const fsClass = (on) => document.documentElement.classList.toggle('velyt-fs', on);
+  let fsNative = false; // si Safari lo rechaza, el siguiente toque usa el modo normal de YouTube
+  addEventListener('click', (e) => {
+    const b = e.target instanceof Element && e.target.closest('.fullscreen-icon');
+    const c = b && document.getElementById('player-container-id');
+    if (!c || fsNative) return;
+    const enter = c.requestFullscreen || c.webkitRequestFullscreen;
+    if (!enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return; // iPhone
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (fsNow()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    fsClass(true);
+    const p = enter.call(c);
+    if (p && p.catch) p.catch(() => { fsClass(false); fsNative = true; });
+  }, true);
+  function fsChanged() {
+    const f = fsNow();
+    fsClass(!!f && f.id === 'player-container-id');
+    evaluate();
+    setTimeout(resized, 50);
+    if (!f) setTimeout(() => dispatchEvent(new Event('resize')), 300); // YouTube vuelve a medir su reproductor
   }
 
   // ---------- Conexión de botones ----------
@@ -882,7 +926,7 @@
     if (hideReopen && Date.now() - leftAt > 1500) hideReopen = false;
     evaluate();
   });
-  for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => { evaluate(); setTimeout(resized, 50); });
+  for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, fsChanged);
 
   setChapters(null, '');
   setBar(0);
