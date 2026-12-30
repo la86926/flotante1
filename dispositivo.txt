@@ -1,0 +1,1 @@
+('com.apple.CoreSimulator.SimRuntime.iOS-26-5', 'iPad (A16)', 'B162E23C-3E15-4C71-AEEE-BEE2161DE1D6')

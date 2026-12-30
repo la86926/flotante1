@@ -1,0 +1,332 @@
++ sudo safaridriver --enable
++ python3 -m venv v
++ . v/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/Users/runner/work/flotante1/flotante1/v
+++ VIRTUAL_ENV=/Users/runner/work/flotante1/flotante1/v
+++ _OLD_VIRTUAL_PATH=/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+++ PATH=/Users/runner/work/flotante1/flotante1/v/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+++ export PATH
+++ VIRTUAL_ENV_PROMPT=v
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(v) '
+++ export PS1
+++ hash -r
++ pip install -q selenium
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+++ xcrun simctl list devices available -j
+++ python3 -c 'import json,sys;d=json.load(sys.stdin)['\''devices'\''];c=[(k,x['\''name'\''],x['\''udid'\'']) for k in d if '\''iOS'\'' in k for x in d[k] if '\''iPad'\'' in x['\''name'\'']];c.sort(key=lambda t:([int(n) for n in t[0].split('\''iOS-'\'')[1].split('\''-'\'')],'\''A16'\'' in t[1]));print(c[-1][2]);print(c[-1],file=sys.stderr)'
++ UDID=B162E23C-3E15-4C71-AEEE-BEE2161DE1D6
++ cat r/dispositivo.txt
+('com.apple.CoreSimulator.SimRuntime.iOS-26-5', 'iPad (A16)', 'B162E23C-3E15-4C71-AEEE-BEE2161DE1D6')
++ date
+Wed Dec 30 03:51:03 UTC 2026
++ xcrun simctl boot B162E23C-3E15-4C71-AEEE-BEE2161DE1D6
++ B=1454
++ xcrun simctl bootstatus B162E23C-3E15-4C71-AEEE-BEE2161DE1D6 -b
+++ seq 1 300
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ sleep 1
++ for i in '$(seq 1 300)'
++ kill -0 1454
++ break
++ kill 1454
++ true
++ open -a Simulator
++ sleep 15
++ date
+Wed Dec 30 03:54:05 UTC 2026
++ date
+Wed Dec 30 03:54:05 UTC 2026
++ python3 -u ci/safari/gesto.py B162E23C-3E15-4C71-AEEE-BEE2161DE1D6 eZPCVg4Jk00,jqyGUK4VvjQ,7fmgMflwUXA,8M6zWC-2URw
++ tee r/salida.txt
+   36s driver listo 28
+   36s 03:54:44 abriendo Safari
+   64s CAP 26.5 iPad (A16) 26.5
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50165)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+   80s OK    entra a completa
+   84s OK    mantener pide lugar
+  108s FALLA hacia abajo: se coloca donde toque y sigue completa [570, 470.57403564453125, 56, 56]
+  125s OK    otra vez arriba
+  126s OK    toque normal abre panel
+  127s OK    + funciona
+  130s OK    mantener un boton no lo activa
+  131s OK    panel abajo
+  136s   antes [544, 879, 56, 56] [820, 1120]
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50806)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+  238s   tras bajar el dedo: completa False [544, 857.9446411132812, 56, 56] [820, 1094] toast Mantén presionado para moverlo
+  238s OK    si se cierra, la burbuja vuelve a su sitio
+  324s OK    fuera de completa se arrastra libre
+  345s 9 bien; 1 mal ['hacia abajo: se coloca donde toque y sigue completa']
