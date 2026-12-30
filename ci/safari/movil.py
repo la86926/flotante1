@@ -16,4 +16,5 @@ with sync_playwright() as p:
         try: t=c.request.get(u).text()
         except Exception as e: print('x',u[:120],e); continue
         print('JS',len(t),u[:140])
-        for m in list(re.finditer(r'webkitEnterFullscreen|webkitEnterFullScreen|fullscreen-icon|toggleFullscreen|webkitSupportsFullscreen',t))[:14]: print('   ..',t[max(0,m.start()-220):m.end()+220].replace('\n',' '))
+        for pat,a,b in [(r'_\.FUa=',100,1500),(r'_\.GA=function',50,900),(r'_\.IA=function',50,700),(r'_\.zA=',50,500),(r'_\.yA=',50,500),(r'pUa=',20,600),(r'tUa=',20,900),(r'faux-fullscreen',250,450),(r'webkitbeginfullscreen',300,500),(r'[;,\n ]Wq=function',10,400),(r'toggleFullscreen\(\)\{',10,1800),(r'[;,\n ]XP=function',10,700),(r'[;,\n ]YP=function',10,400),(r'[;,\n ]ZP=function',10,400),(r'externalFullscreen=',150,250),(r'_\.EA=function',10,500)]:
+            for m in list(re.finditer(pat,t))[:7]: print('   ##',pat,t[max(0,m.start()-a):m.end()+b].replace('\n',' '))
