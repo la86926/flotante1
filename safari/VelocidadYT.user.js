@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         VelocidadYT de L
 // @description  Botón flotante para YouTube en Safari (iPad): velocidad, fotos del frame, portada, saltos y secciones
-// @version      1.0.1
+// @version      1.0.2
 // @author       Luis Anto
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -118,6 +118,12 @@
     .chs div { padding: 8px 10px; font-size: 13px; line-height: 16px; color: rgba(255,255,255,.9); border-radius: 10px;
                white-space: pre; overflow: hidden; text-overflow: ellipsis; touch-action: pan-y; }
     .chs div.on { background: rgba(255,255,255,.2); font-weight: 700; }
+    .r4 { gap: 6px; margin-top: 4px; }
+    .r4 > * { flex: 1; height: 32px; border-radius: 12px; background: rgba(255,255,255,.15); }
+    :host(:not([fs])) .r4, .chs[hidden] + .r4 { display: none; }
+    .spot { position: absolute; inset: 0; pointer-events: auto; background: rgba(0,0,0,.25); }
+    .box.pick { animation: pick .7s ease-in-out infinite alternate; }
+    @keyframes pick { to { opacity: .45; } }
     .bubble { width: 56px; height: 56px; border-radius: 50%; background: rgba(28,28,30,.92); border: 2px solid rgba(255,255,255,.4);
               font-size: 13px; font-weight: 700; }
     .dock { width: 24px; height: 64px; background: rgba(28,28,30,.92); border: 1.5px solid rgba(255,255,255,.4); font-size: 22px; font-weight: 700; }
@@ -195,7 +201,13 @@
   const listB = el('div', 'c lst', null, 'Secciones del video');
   r3.append(timeT, secT, listB);
   const chs = el('div', 'chs');
-  panel.append(r1, r2, bar, r3, chs);
+  // A pantalla completa Safari cierra el video si el dedo baja: la lista se recorre con flechas
+  const r4 = el('div', 'row r4');
+  const upB = el('div', 'c', null, 'Secciones anteriores'), downB = el('div', 'c', null, 'Más secciones');
+  upB.append(icon('chevUp', 20));
+  downB.append(icon('chevDown', 20));
+  r4.append(upB, downB);
+  panel.append(r1, r2, bar, r3, chs, r4);
 
   const bubble = el('div', 'c bubble', '1x', 'Abrir controles de velocidad');
   const dock = el('div', 'c dock', '›', 'Mostrar botón de velocidad');
@@ -216,7 +228,9 @@
 
   const toastE = el('div', 'box toast');
   toastE.hidden = true;
-  root.append(box, back, toastE);
+  const spot = el('div', 'spot'); // recibe el toque que indica dónde poner el botón
+  spot.hidden = true;
+  root.append(box, back, spot, toastE);
 
   // Los toques en el botón no deben llegar a YouTube (pausar, abrir enlaces, etc.)
   for (const t of ['click', 'dblclick', 'pointerdown', 'pointerup', 'pointermove', 'pointercancel', 'mousedown', 'mouseup',
@@ -288,9 +302,33 @@
 
   // ---------- Arrastrar / tocar ----------
 
+  // En iPad, a pantalla completa, bajar el dedo cierra el video (protección de Safari que la página no puede quitar).
+  // Ahí el botón se coloca sin arrastrar: mantener presionado y luego tocar el lugar.
+  const inFs = () => host.hasAttribute('fs') && navigator.maxTouchPoints > 0;
+  let abortDrag = null, spotT = 0;
+  function pickSpot() {
+    spot.hidden = false;
+    box.classList.add('pick');
+    toast('Toca dónde ponerlo');
+    clearTimeout(spotT);
+    spotT = setTimeout(endPick, 8000);
+  }
+  function endPick() { clearTimeout(spotT); spot.hidden = true; box.classList.remove('pick'); }
+  spot.addEventListener('click', (e) => {
+    endPick();
+    if (mode === 'dock') setMode('bubble');
+    if (mode === 'bubble' && (e.clientX < BUBBLE / 2 || e.clientX > vw - BUBBLE / 2)) {
+      y = clampXY(x, e.clientY - BUBBLE / 2)[1];
+      return goDock(e.clientX < vw / 2 ? 1 : 2);
+    }
+    [x, y] = clampXY(e.clientX - box.offsetWidth / 2, e.clientY - box.offsetHeight / 2);
+    place();
+    savePos();
+  });
+
   /** Toque = acción; mover el dedo = arrastrar el botón completo. */
   function drag(e0, onTap) {
-    let sx, sy, ox, oy, moved = false, gone = false, id = null, skipClick = false;
+    let sx, sy, ox, oy, moved = false, gone = false, id = null, skipClick = false, holdT = 0;
     e0.addEventListener('pointerdown', (e) => {
       if (id !== null || e.button > 0) return;
       e.stopPropagation();
@@ -298,12 +336,25 @@
       moved = gone = skipClick = false;
       try { e0.setPointerCapture(id); } catch { /* puntero ya terminado */ }
       if (onTap) e0.style.opacity = 0.55;
+      clearTimeout(holdT);
+      if (inFs()) {
+        holdT = setTimeout(() => { if (id !== null && !moved) { gone = skipClick = true; e0.style.opacity = ''; pickSpot(); } }, 450);
+        // Si Safari cierra la pantalla completa a mitad del gesto, el botón vuelve a donde estaba
+        abortDrag = () => {
+          if (id === null) return;
+          id = null; clearTimeout(holdT); e0.style.opacity = ''; skipClick = true;
+          if (mode === 'dock' && ox > 0 && ox < vw - BUBBLE) setMode('bubble');
+          x = ox; y = oy; place(); savePos();
+        };
+      }
     });
     e0.addEventListener('pointermove', (e) => {
       if (e.pointerId !== id || gone) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
       if (!moved && Math.hypot(dx, dy) > (onTap ? 16 : 8)) {
         moved = skipClick = true;
+        clearTimeout(holdT);
+        if (inFs()) toast('Mantén presionado para moverlo');
         e0.style.opacity = onTap ? 0.85 : '';
       }
       if (!moved) return;
@@ -324,9 +375,10 @@
     const end = (e) => {
       if (e.pointerId !== id) return;
       id = null;
+      clearTimeout(holdT);
       e0.style.opacity = '';
       if (moved) savePos();
-      else if (e0 === dock && e.type === 'pointerup') onTap(); // la pestaña no recibe "click" (se anula el gesto del borde)
+      else if (e0 === dock && !gone && e.type === 'pointerup') onTap(); // la pestaña no recibe "click" (se anula el gesto del borde)
     };
     e0.addEventListener('pointerup', end);
     e0.addEventListener('pointercancel', end);
@@ -504,6 +556,7 @@
     secT.textContent = status || '';
     secT.classList.toggle('dim', !!status);
     listB.hidden = !items;
+    r4.hidden = !items || items.length < 7;
     setIcon(listB, listOpen ? 'chevUp' : 'chevDown');
     chs.hidden = !(items && listOpen);
     reclamp();
@@ -804,6 +857,7 @@
     const fs = document.fullscreenElement || document.webkitFullscreenElement;
     const parent = fs && fs.tagName !== 'VIDEO' ? fs : document.documentElement;
     if (host.parentNode !== parent) parent.append(host);
+    host.toggleAttribute('fs', parent === fs);
 
     const v = findVideo();
     if (v !== video && v) onVideoEl(v);
@@ -891,6 +945,7 @@
   }, true);
   function fsChanged() {
     const f = fsNow();
+    if (!f) { if (abortDrag) abortDrag(); endPick(); }
     fsClass(!!f && f.id === 'player-container-id');
     evaluate();
     setTimeout(resized, 50);
@@ -912,6 +967,8 @@
   drag(nextB, nextVideo);
   drag(secT, toggleList);
   drag(listB, toggleList);
+  drag(upB, () => chs.scrollBy({ top: 40 - chs.clientHeight, behavior: 'smooth' }));
+  drag(downB, () => chs.scrollBy({ top: chs.clientHeight - 40, behavior: 'smooth' }));
   drag(panel, null);
   drag(bubble, () => setMode('panel'));
   drag(dock, undock);
